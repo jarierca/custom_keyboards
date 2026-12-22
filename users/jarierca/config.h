@@ -1,5 +1,8 @@
 #pragma once
 
+/* We do not use one-shot keys. */
+#define NO_ACTION_ONESHOT
+
 /* Select hand configuration */
 #define MASTER_LEFT
 // #define MASTER_RIGHT
@@ -20,6 +23,11 @@
 #    define RGBLIGHT_HUE_STEP 10
 #    define RGBLIGHT_SAT_STEP 17
 #    define RGBLIGHT_VAL_STEP 17
+#endif
+
+#ifdef MOUSEKEY_ENABLE
+/* Mouse keys tuning for the mouse layer */
+#    define MOUSEKEY_DELAY 50
 #endif
 
 /*

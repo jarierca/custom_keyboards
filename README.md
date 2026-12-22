@@ -95,6 +95,16 @@ Para entrar en el bootloader, pulsa `QK_BOOT` (capa `EXTEND`) o mantén pulsada 
 
 Cada push a `master` ejecuta el workflow de GitHub Actions, que compila los objetivos de `qmk.json` y publica los `.hex` en la pestaña **Releases** del repositorio. No hace falta instalar el toolchain en local para obtener firmware actualizado.
 
+## Optimización
+
+- Ajustes comunes de compilación centralizados en [`users/jarierca/rules.mk`](users/jarierca/rules.mk) y ajustes comunes (incluido `MOUSEKEY_DELAY`) en [`users/jarierca/config.h`](users/jarierca/config.h). Los `rules.mk` de cada variante solo indican `USER_NAME` y, si toca, `MOUSEKEY_ENABLE`.
+- Desactivadas funciones de QMK que no usa el keymap para reducir flash y ramas en el procesado de teclas: `GRAVE_ESC_ENABLE`, `MAGIC_ENABLE`, `NKRO_ENABLE`, `SEND_STRING_ENABLE`, `SPACE_CADET_ENABLE` y `NO_ACTION_ONESHOT`. `BOOTMAGIC_ENABLE` se mantiene activo. Si necesitas NKRO (6KRO por defecto), pon `NKRO_ENABLE = yes` en `users/jarierca/rules.mk`.
+- La traducción ESP→US de las variantes multilang usa una tabla `PROGMEM` ordenada con corte temprano en vez de un `switch` grande: menos código y búsqueda rápida para las teclas de letras/dígitos no traducidas.
+
+Resultado en `jarierca_multilang_mouse_antiafk` (la variante más grande): de **25 790** a **23 260 bytes** (81 %, 5 412 libres). El resto de variantes bajan en proporción.
+
+> Opcional para ahorrar aún más: desactivar efectos RGB poco usados (`RGBLIGHT_EFFECT_TWINKLE`, `CHRISTMAS`, `RGB_TEST`, `ALTERNATING`) en `users/jarierca/config.h` ahorra ~1,3 KB extra, a cambio de perder esos efectos.
+
 ## Notas de migración (2023–2024 → actual)
 
 - Keycodes RGB antiguos (`RGB_TOG`, `RGB_MOD`, `RGB_HUI`…) sustituidos por los actuales `UG_TOGG`, `UG_NEXT`, `UG_HUEU`… para el underglow con `RGBLIGHT`.

@@ -7,7 +7,7 @@ Código y configuración compartidos entre las 8 variantes del CRKBD: base (`jar
   - OLED: visualización de capa/estado y logo de CRKBD en la mitad esclava.
   - Con `JARIERCA_MULTILANG`: traducción ESP→US, toggle `LANG_TOGGLE` y aviso de 2 s en el OLED.
   - Con `JARIERCA_ANTIAFK`: `ANTIAFK_TOGGLE`, envío de `KC_F13` cada `ANTIAFK_INTERVAL_MS` (60 s por defecto) si no hay actividad, reinicio del contador con cualquier tecla y línea persistente `Anti-AFK: ON` en el OLED mientras está activo.
-- `config.h`: manejador `MASTER_LEFT` y efectos de `RGBLIGHT`.
-- `rules.mk`: añade `jarierca.c` al build.
+- `config.h`: manejador `MASTER_LEFT`, efectos de `RGBLIGHT`, `MOUSEKEY_DELAY` (cuando `MOUSEKEY_ENABLE` está activo), `NO_ACTION_ONESHOT` y comentarios de opciones Anti-AFK.
+- `rules.mk`: añade `jarierca.c` al build, centraliza las opciones comunes (`LTO`, `RGBLIGHT`, `OLED`, `TRI_LAYER`, `BOOTMAGIC`) y desactiva las features de QMK no usadas (`GRAVE_ESC`, `MAGIC`, `NKRO`, `SEND_STRING`, `SPACE_CADET`).
 
-Los addons se activan con defines en el `config.h` de cada keymap (`JARIERCA_MULTILANG`, `JARIERCA_ANTIAFK`); los keymaps con ratón añaden `MOUSEKEY_DELAY 50`. Las variantes usan `USER_NAME := jarierca` en su `rules.mk` para compartir este userspace.
+Los addons se activan con defines en el `config.h` de cada keymap (`JARIERCA_MULTILANG`, `JARIERCA_ANTIAFK`). Las variantes con ratón añaden `MOUSEKEY_ENABLE = yes` en su `rules.mk` y las variantes usan `USER_NAME := jarierca` para compartir este userspace.

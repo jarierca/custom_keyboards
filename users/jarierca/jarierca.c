@@ -39,37 +39,53 @@ static uint32_t lang_indicator_timer  = 0;
  * Characters that do not exist in the plain US layout (Ñ, dead keys,
  * ¿ ¡ € ¬ ...) are left untouched and keep their US fallback.
  */
+typedef struct {
+    uint16_t from;
+    uint16_t to;
+} jarierca_translation_t;
+
+// Compact PROGMEM table: Spanish-layout keycode -> US-layout keycode.
+static const jarierca_translation_t PROGMEM jarierca_us_map[] = {
+    {ES_QUOT, KC_QUOT},     // '
+    {ES_GRV, KC_GRV},       // `
+    {ES_PLUS, S(KC_EQL)},   // +
+    {ES_MINS, KC_MINS},     // -
+    {ES_LABK, S(KC_COMM)},  // <
+    {ES_DQUO, S(KC_QUOT)},  // "
+    {ES_AMPR, S(KC_7)},     // &
+    {ES_SLSH, KC_SLSH},     // /
+    {ES_LPRN, S(KC_9)},     // (
+    {ES_RPRN, S(KC_0)},     // )
+    {ES_EQL, KC_EQL},       // =
+    {ES_QUES, S(KC_SLSH)},  // ?
+    {ES_CIRC, S(KC_6)},     // ^
+    {ES_ASTR, S(KC_8)},     // *
+    {ES_SCLN, KC_SCLN},     // ;
+    {ES_COLN, S(KC_SCLN)},  // :
+    {ES_UNDS, S(KC_MINS)},  // _
+    {ES_RABK, S(KC_DOT)},   // >
+    {ES_PIPE, S(KC_BSLS)},  // |
+    {ES_AT, S(KC_2)},       // @
+    {ES_HASH, S(KC_3)},     // #
+    {ES_TILD, S(KC_GRV)},   // ~
+    {ES_LBRC, KC_LBRC},     // [
+    {ES_RBRC, KC_RBRC},     // ]
+    {ES_RCBR, S(KC_RBRC)},  // }
+    {ES_LCBR, S(KC_LBRC)},  // {
+    {ES_BSLS, KC_BSLS},     // backslash
+};
+
 static uint16_t jarierca_to_us(uint16_t keycode) {
-    switch (keycode) {
-        case ES_QUOT: return KC_QUOT;        // '
-        case ES_MINS: return KC_MINS;        // -
-        case ES_UNDS: return S(KC_MINS);     // _
-        case ES_QUES: return S(KC_SLSH);     // ?
-        case ES_DQUO: return S(KC_QUOT);     // "
-        case ES_AMPR: return S(KC_7);        // &
-        case ES_SLSH: return KC_SLSH;        // /
-        case ES_LPRN: return S(KC_9);        // (
-        case ES_RPRN: return S(KC_0);        // )
-        case ES_EQL:  return KC_EQL;         // =
-        case ES_CIRC: return S(KC_6);        // ^
-        case ES_ASTR: return S(KC_8);        // *
-        case ES_LABK: return S(KC_COMM);     // <
-        case ES_RABK: return S(KC_DOT);      // >
-        case ES_SCLN: return KC_SCLN;        // ;
-        case ES_COLN: return S(KC_SCLN);     // :
-        case ES_HASH: return S(KC_3);        // #
-        case ES_AT:   return S(KC_2);        // @
-        case ES_LCBR: return S(KC_LBRC);     // {
-        case ES_RCBR: return S(KC_RBRC);     // }
-        case ES_LBRC: return KC_LBRC;        // [
-        case ES_RBRC: return KC_RBRC;        // ]
-        case ES_PIPE: return S(KC_BSLS);     // |
-        case ES_BSLS: return KC_BSLS;        // backslash
-        case ES_TILD: return S(KC_GRV);      // ~
-        case ES_PLUS: return S(KC_EQL);      // +
-        case ES_GRV:  return KC_GRV;         // `
-        default:      return keycode;
+    for (uint8_t i = 0; i < ARRAY_SIZE(jarierca_us_map); i++) {
+        uint16_t from = pgm_read_word(&jarierca_us_map[i].from);
+        if (keycode == from) {
+            return pgm_read_word(&jarierca_us_map[i].to);
+        }
+        if (keycode < from) {
+            break;
+        }
     }
+    return keycode;
 }
 
 // Select the keycode returned by the keymap based on the active language.
