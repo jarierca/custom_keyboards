@@ -19,6 +19,8 @@ Firmware y keymaps personales para mi **Corne / CRKBD v3** (Pro Micro, OLED, RGB
 
 Todas son para `crkbd/rev1` y comparten el keymap base español (`LOWER`, `RAISE` y `EXTEND` con tri-layer).
 
+Cada una de estas 8 variantes tiene además su gemela con sufijo **`_via`** (por ejemplo `jarierca_via`, `jarierca_multilang_mouse_via`, `jarierca_multilang_mouse_antiafk_via`), que añade soporte VIA. En total hay **16 keymaps**.
+
 ### Capas
 
 - **Base**: QWERTY español (`ES_*`), `TL_LOWR` en el pulgar izquierdo y `TL_UPPR` en el derecho.
@@ -55,14 +57,22 @@ Disponible solo en las variantes `*_antiafk`, apagado por defecto y activable en
 - Solo funciona con el teclado conectado y no salta bloqueos de pantalla ni políticas del sistema.
 - Se activa definiendo `JARIERCA_ANTIAFK` en el `config.h` del keymap; las variantes `*_antiafk` reutilizan el keymap base/mouse con `#include` y ese define.
 
+### Variantes VIA (`*_via`)
+
+- Activan `VIA_ENABLE = yes` y `DYNAMIC_KEYMAP_LAYER_COUNT 5` (para incluir la capa `MOUSE`).
+- `keymap_key_to_keycode` lee de `keycode_at_keymap_location()` cuando `DYNAMIC_KEYMAP_ENABLE` está activo, de modo que VIA puede reasignar teclas (y las variantes multilang siguen traduciendo al vuelo).
+- La variante más grande, `jarierca_multilang_mouse_antiafk_via`, ocupa **25 624 / 28 672 bytes** (89 %, 3 048 libres).
+- Los keycodes propios (`LANG_TOGGLE`, `ANTIAFK_TOGGLE`) no aparecen en la UI de VIA; se conservan en el keymap inicial, pero no se pueden asignar desde la app. El resto de teclas estándar sí.
+- VIA 3 incluye definición oficial de `crkbd`; si tu versión no lo reconoce, habría que cargar su definición JSON.
+
 El OLED muestra la capa activa y el estado de Bloq Mayús en la mitad maestra, y el logo de CRKBD en la esclava. Todo el código compartido (capas, OLED y layout español) vive en [`users/jarierca/`](users/jarierca/).
 
 ## Estructura
 
 ```text
-keyboards/crkbd/keymaps/        8 variantes: base + multilang + mouse + antiafk y combinaciones
+keyboards/crkbd/keymaps/        16 variantes: 8 base/addons + sus 8 gemelas *_via
 users/jarierca/                 Código y configuración compartidos
-qmk.json                        Objetivos de compilación del userspace (8 variantes)
+qmk.json                        Objetivos de compilación del userspace (16 variantes)
 .github/workflows/build_binaries.yaml  Compilación automática con GitHub Actions
 legacy/2023-2024/               Todo lo antiguo, conservado tal cual
 ```
@@ -81,8 +91,9 @@ qmk compile -kb crkbd/rev1 -km jarierca_multilang
 qmk compile -kb crkbd/rev1 -km jarierca_mouse
 qmk compile -kb crkbd/rev1 -km jarierca_antiafk
 qmk compile -kb crkbd/rev1 -km jarierca_multilang_mouse_antiafk
+qmk compile -kb crkbd/rev1 -km jarierca_multilang_mouse_antiafk_via
 
-# Compilar las 8 variantes de qmk.json de una vez
+# Compilar las 16 variantes de qmk.json de una vez
 qmk userspace-compile
 
 # Flashear (con el teclado conectado por USB)
@@ -101,7 +112,7 @@ Cada push a `master` ejecuta el workflow de GitHub Actions, que compila los obje
 - Desactivadas funciones de QMK que no usa el keymap para reducir flash y ramas en el procesado de teclas: `GRAVE_ESC_ENABLE`, `MAGIC_ENABLE`, `NKRO_ENABLE`, `SEND_STRING_ENABLE`, `SPACE_CADET_ENABLE` y `NO_ACTION_ONESHOT`. `BOOTMAGIC_ENABLE` se mantiene activo. Si necesitas NKRO (6KRO por defecto), pon `NKRO_ENABLE = yes` en `users/jarierca/rules.mk`.
 - La traducción ESP→US de las variantes multilang usa una tabla `PROGMEM` ordenada con corte temprano en vez de un `switch` grande: menos código y búsqueda rápida para las teclas de letras/dígitos no traducidas.
 
-Resultado en `jarierca_multilang_mouse_antiafk` (la variante más grande): de **25 790** a **23 260 bytes** (81 %, 5 412 libres). El resto de variantes bajan en proporción.
+Resultado en `jarierca_multilang_mouse_antiafk` (la mayor sin VIA): de **25 790** a **23 260 bytes** (81 %, 5 412 libres). El resto de variantes bajan en proporción.
 
 > Opcional para ahorrar aún más: desactivar efectos RGB poco usados (`RGBLIGHT_EFFECT_TWINKLE`, `CHRISTMAS`, `RGB_TEST`, `ALTERNATING`) en `users/jarierca/config.h` ahorra ~1,3 KB extra, a cambio de perder esos efectos.
 
@@ -113,5 +124,5 @@ Resultado en `jarierca_multilang_mouse_antiafk` (la variante más grande): de **
 - `QK_REBOOT` → `QK_BOOT` para entrar en el bootloader.
 - Eliminados los overrides que ya define el teclado (`OLED_FONT_H`) y el `DYNAMIC_KEYMAP_LAYER_COUNT` que solo aplica a VIA.
 - Código OLED y layout español compartido en `users/jarierca/`.
-- Idioma ESP/ENG, ratón y Anti-AFK son addons independientes y combinables: 8 keymaps en total.
+- Idioma ESP/ENG, ratón, Anti-AFK y VIA son features independientes y combinables: 16 keymaps en total (8 + 8 con `_via`).
 - Errata `kemaps` → keymaps y firmware compilado fuera de git (via Releases).

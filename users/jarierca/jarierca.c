@@ -16,6 +16,10 @@
 
 #include "jarierca.h"
 
+#ifdef DYNAMIC_KEYMAP_ENABLE
+#    include "keymap_introspection.h"
+#endif
+
 #ifdef JARIERCA_MULTILANG
 
 // Defined by the active keymap (keyboards/crkbd/keymaps/<keymap>/keymap.c).
@@ -90,7 +94,11 @@ static uint16_t jarierca_to_us(uint16_t keycode) {
 
 // Select the keycode returned by the keymap based on the active language.
 uint16_t keymap_key_to_keycode(uint8_t layer, keypos_t key) {
+#    ifdef DYNAMIC_KEYMAP_ENABLE
+    uint16_t keycode = keycode_at_keymap_location(layer, key.row, key.col);
+#    else
     uint16_t keycode = pgm_read_word(&keymaps[layer][key.row][key.col]);
+#    endif
     if (lang_eng) {
         keycode = jarierca_to_us(keycode);
     }

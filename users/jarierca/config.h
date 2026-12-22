@@ -3,6 +3,11 @@
 /* We do not use one-shot keys. */
 #define NO_ACTION_ONESHOT
 
+#ifdef DYNAMIC_KEYMAP_ENABLE
+/* 4 base/layer keys + the mouse layer. */
+#    define DYNAMIC_KEYMAP_LAYER_COUNT 5
+#endif
+
 /* Select hand configuration */
 #define MASTER_LEFT
 // #define MASTER_RIGHT

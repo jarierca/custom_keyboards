@@ -8,6 +8,14 @@
         ["crkbd/rev1", "jarierca_antiafk"],
         ["crkbd/rev1", "jarierca_multilang_antiafk"],
         ["crkbd/rev1", "jarierca_mouse_antiafk"],
-        ["crkbd/rev1", "jarierca_multilang_mouse_antiafk"]
+        ["crkbd/rev1", "jarierca_multilang_mouse_antiafk"],
+        ["crkbd/rev1", "jarierca_via"],
+        ["crkbd/rev1", "jarierca_multilang_via"],
+        ["crkbd/rev1", "jarierca_mouse_via"],
+        ["crkbd/rev1", "jarierca_multilang_mouse_via"],
+        ["crkbd/rev1", "jarierca_antiafk_via"],
+        ["crkbd/rev1", "jarierca_multilang_antiafk_via"],
+        ["crkbd/rev1", "jarierca_mouse_antiafk_via"],
+        ["crkbd/rev1", "jarierca_multilang_mouse_antiafk_via"]
     ]
 }
