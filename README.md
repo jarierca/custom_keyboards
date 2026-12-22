@@ -1,79 +1,107 @@
-# Custom keyboard
-Repository to save the configuration of different custom keyboards mainly with QMK
+# CRKBD — Corne Keyboard (QMK userspace)
 
-# Corne Keyboard (CRKBD)
+Firmware y keymaps personales para mi **Corne / CRKBD v3** (Pro Micro, OLED, RGB underglow y layout español), migrados a un **userspace externo de QMK** compatible con el QMK actual.
 
-Also known (incorrectly) as the `HeliDox`. 
-A split keyboard with 3x6 vertically staggered keys and 3 thumb keys.
+> El contenido antiguo del repositorio (firmware y keymaps de 2023–2024, hex precompilados, fotos, STL y el resto de teclados: BM40, BM60, Keychron, SiCK-68) se conserva sin cambios en [`legacy/2023-2024/`](legacy/2023-2024/).
 
-![Filter](img/crkbd/crkbd_1.png)
+## Keymaps
 
-![Filter](img/crkbd/crkbd_2.png)
+| Keymap | ESP/ENG | Ratón | Anti-AFK |
+| ------ | ------- | ----- | -------- |
+| `jarierca` | No | No | No |
+| `jarierca_multilang` | Sí | No | No |
+| `jarierca_mouse` | No | Sí | No |
+| `jarierca_multilang_mouse` | Sí | Sí | No |
+| `jarierca_antiafk` | No | No | Sí |
+| `jarierca_multilang_antiafk` | Sí | No | Sí |
+| `jarierca_mouse_antiafk` | No | Sí | Sí |
+| `jarierca_multilang_mouse_antiafk` | Sí | Sí | Sí |
 
+Todas son para `crkbd/rev1` y comparten el keymap base español (`LOWER`, `RAISE` y `EXTEND` con tri-layer).
 
-Hardware Supported: Crkbd PCB, Pro Micro  
-Hardware Availability: [PCB & Case Data](https://github.com/foostan/crkbd)
+### Capas
 
+- **Base**: QWERTY español (`ES_*`), `TL_LOWR` en el pulgar izquierdo y `TL_UPPR` en el derecho.
+- **Lower** (`TL_LOWR`): función `F1–F12`, navegación, portapapeles y tecla `MOUSE` (en las variantes `*_mouse`).
+- **Raise** (`TL_UPPR`): símbolos y números.
+- **Extend** (`TL_LOWR` + `TL_UPPR`): multimedia, iluminación RGB y `QK_BOOT` para entrar en el bootloader; según la variante, también `LANG_TOGGLE` y/o `ANTIAFK_TOGGLE`.
+- **Mouse** (solo variantes `*_mouse`): movimiento, rueda, botones y velocidades del ratón (`MOUSEKEY`).
 
-# BM60_ISO
+### Addon de idioma ESP / ENG (variantes `*_multilang`)
 
-![Filter](img/bm60_iso/bm60_iso_1.png)
+Disponible solo en `jarierca_multilang` y `jarierca_multilang_mouse`. En la base `jarierca` y en `jarierca_mouse` esa posición queda libre (`XXXXXXX`) y no se incluye ni la traducción ni el aviso OLED.
 
-A 60% ISO hotswap inswitch RGB keyboard.
+La tecla `LANG_TOGGLE` está en la capa **Extend**, en el extremo derecho de la fila central del lado derecho (justo encima de `QK_BOOT`):
 
-* Hardware Supported: BM60HSRGB_ISO
-* Hardware Availability: [KP Republic](https://kprepublic.com/products/bm60-rgb-iso-uk-eu-rgb-60-hot-swappable-pcb-qmk-firmware-rgb-underglow-type-c)
+- **ESP** (por defecto): keymap tal cual, para cuando el SO está configurado en layout español.
+- **ENG**: traduce las mismas teclas al layout inglés de EE. UU., de modo que los símbolos del keymap (`-`, `_`, `?`, `"`, `@`, `#`, `{`, `|`…) siguen saliendo iguales aunque el SO esté en inglés US.
 
-To check which board revision you have, check the PCB. If it has BM60v2-ISO printed on it, it's rev2. Otherwise it's rev1.
+Al pulsar `LANG_TOGGLE`, el OLED muestra `Language: ESP` o `Language: ENG` durante **2 segundos** y después vuelve a la vista normal de capa/logo.
 
-See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
+> En modo ENG los caracteres que no existen en el layout US (`Ñ`, acentos muertos, `¿`, `¡`, `€`, `¬`…) mantienen su salida de respaldo del layout US; para escribirlos usa el modo ESP con el SO en español.
 
-# BM40HSRGB
+El addon se activa definiendo `JARIERCA_MULTILANG` en el `config.h` del keymap; las variantes `*_multilang` reutilizan el keymap base/mouse con `#include` y ese define.
 
-![Filter](img/bm40hsrgb/bm40hsrgb_1.png)
+### Addon Anti-AFK (variantes `*_antiafk`)
 
-An ortholinear 40% hotswap keyboard with per-key RGB in-switch LEDs and RGB Backlighting, from KP Republic.
+Disponible solo en las variantes `*_antiafk`, apagado por defecto y activable en caliente con `ANTIAFK_TOGGLE`:
 
-This firmware was originally taken from a kbfirmware.json and manually converted. You may find the original `.json` files [here](https://drive.google.com/drive/folders/1tlTHQIFcluK2mjZ4UbbKCsdRLgSRSPw6).
+- La tecla `ANTIAFK_TOGGLE` está en la capa **Extend**, en la segunda tecla de la fila inferior del lado izquierdo (`KC_LCTL, ANTIAFK_TOGGLE, ES_NOT…`).
+- Mientras está activo, el OLED de la mitad maestra muestra `Anti-AFK: ON` de forma **permanente**; al desactivarlo desaparece.
+- Si pasan **60 segundos** sin actividad (configurable con `#define ANTIAFK_INTERVAL_MS` en el `config.h`), envía un tap de la tecla configurada (`KC_F13` por defecto) y reinicia el contador.
+- Cualquier pulsación real de tecla reinicia el contador de inactividad.
+- La tecla se puede cambiar con `#define ANTIAFK_PULSE_KEY ...`; hay un comentario con opciones y avisos en [`users/jarierca/config.h`](users/jarierca/config.h). Alternativa: `KC_NUM_LOCK` (Bloq Num), universal, pero cada tap alterna su estado/LED; para evitarlo se puede definir también `ANTIAFK_PULSE_DOUBLE_TAP` y mandar dos taps separados ~50 ms (el LED/indicador puede parpadear brevemente).
+- `KC_F13` es una tecla HID estándar más allá de F12 (existen F13–F24 en USB HID): el sistema la reconoce como entrada y reinicia su contador de inactividad (Teams, salvapantallas, etc.), pero casi ninguna aplicación la usa y no altera Bloq Num ni ningún otro estado.
+- Solo funciona con el teclado conectado y no salta bloqueos de pantalla ni políticas del sistema.
+- Se activa definiendo `JARIERCA_ANTIAFK` en el `config.h` del keymap; las variantes `*_antiafk` reutilizan el keymap base/mouse con `#include` y ese define.
 
-* Hardware Supported: bm40hsrgb PCB
-* Hardware Availability: [KPRepublic](https://www.aliexpress.com/item/4001147779116.html)
+El OLED muestra la capa activa y el estado de Bloq Mayús en la mitad maestra, y el logo de CRKBD en la esclava. Todo el código compartido (capas, OLED y layout español) vive en [`users/jarierca/`](users/jarierca/).
 
+## Estructura
 
-See the [build environment setup](https://docs.qmk.fm/#/getting_started_build_tools) and the [make instructions](https://docs.qmk.fm/#/getting_started_make_guide) for more information. Brand new to QMK? Start with our [Complete Newbs Guide](https://docs.qmk.fm/#/newbs).
+```text
+keyboards/crkbd/keymaps/        8 variantes: base + multilang + mouse + antiafk y combinaciones
+users/jarierca/                 Código y configuración compartidos
+qmk.json                        Objetivos de compilación del userspace (8 variantes)
+.github/workflows/build_binaries.yaml  Compilación automática con GitHub Actions
+legacy/2023-2024/               Todo lo antiguo, conservado tal cual
+```
 
-# SICK-68
+## Compilar y flashear
 
-![Filter](img/sick-68/sick-68_1.png)
+Requisitos: QMK CLI y `qmk_firmware` actualizados (`qmk setup`).
 
-The SiCK-68 is a custom mechanical keyboard built from scratch without the price tag often associated with one.
+```sh
+# Configurar este repo como userspace externo (solo la primera vez)
+qmk config user.overlay_dir="$(realpath .)"
 
-https://www.thingiverse.com/thing:3478494
+# Compilar (elige una variante)
+qmk compile -kb crkbd/rev1 -km jarierca
+qmk compile -kb crkbd/rev1 -km jarierca_multilang
+qmk compile -kb crkbd/rev1 -km jarierca_mouse
+qmk compile -kb crkbd/rev1 -km jarierca_antiafk
+qmk compile -kb crkbd/rev1 -km jarierca_multilang_mouse_antiafk
 
+# Compilar las 8 variantes de qmk.json de una vez
+qmk userspace-compile
 
+# Flashear (con el teclado conectado por USB)
+qmk flash -kb crkbd/rev1 -km jarierca
+```
 
-# QMK COMMANDS IN LINUX
+Para entrar en el bootloader, pulsa `QK_BOOT` (capa `EXTEND`) o mantén pulsada la tecla `Q` de la mitad izquierda / `P` de la derecha mientras conectas el USB. Si tu placa es una revisión 4 en lugar de v1–v3, cambia el objetivo a `crkbd/rev4_0` / `crkbd/rev4_1` (también en `qmk.json`).
 
-git clone https://github.com/qmk/qmk_firmware.git
+### Compilación automática
 
-sudo apt install qmk
+Cada push a `master` ejecuta el workflow de GitHub Actions, que compila los objetivos de `qmk.json` y publica los `.hex` en la pestaña **Releases** del repositorio. No hace falta instalar el toolchain en local para obtener firmware actualizado.
 
-python3 -m pip install --user qmk
+## Notas de migración (2023–2024 → actual)
 
-qmk setup
-
-qmk list-keyboards
-
-qmk compile -kb keyboard_name -km keymap
-Example:
-* qmk compile -kb keychron/v6/iso_encoder -km default
-* qmk compile -kb crkbd -km jarierca_mouse
-
-
-qmk flash -kb keyboard_name -km keymap
-Example: 
-* qmk flash -kb keychron/v6/iso_encoder -km default
-* qmk flash -kb crkbd -km jarierca_mouse
-
-
-
+- Keycodes RGB antiguos (`RGB_TOG`, `RGB_MOD`, `RGB_HUI`…) sustituidos por los actuales `UG_TOGG`, `UG_NEXT`, `UG_HUEU`… para el underglow con `RGBLIGHT`.
+- Keycodes de ratón antiguos (`KC_BTN*`, `KC_MS_*`, `KC_WH_*`, `KC_ACL*`) sustituidos por los actuales `MS_BTN*`, `MS_*`, `MS_WHL*`, `MS_ACL*`.
+- Tri-layer nativo de QMK (`TRI_LAYER_ENABLE = yes`, `TL_LOWR` / `TL_UPPR`) en lugar de `update_tri_layer_state()`.
+- `QK_REBOOT` → `QK_BOOT` para entrar en el bootloader.
+- Eliminados los overrides que ya define el teclado (`OLED_FONT_H`) y el `DYNAMIC_KEYMAP_LAYER_COUNT` que solo aplica a VIA.
+- Código OLED y layout español compartido en `users/jarierca/`.
+- Idioma ESP/ENG, ratón y Anti-AFK son addons independientes y combinables: 8 keymaps en total.
+- Errata `kemaps` → keymaps y firmware compilado fuera de git (via Releases).

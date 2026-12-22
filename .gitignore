@@ -1,0 +1,23 @@
+# Build artifacts
+*.hex
+*.bin
+*.uf2
+*.elf
+*.map
+*.lst
+.build/
+*.zip
+
+# Local QMK firmware checkout (optional submodule)
+/qmk_firmware/
+
+# Editor / OS
+.DS_Store
+.vscode/
+.idea/
+
+# T3 Code project icon
+/assets/
+
+# Legacy archive is tracked as-is (including old .hex/.bin firmware)
+!/legacy/**
