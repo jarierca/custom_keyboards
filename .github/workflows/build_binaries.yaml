@@ -15,6 +15,32 @@ jobs:
 
   publish:
     name: 'QMK Userspace Publish'
-    uses: qmk/.github/.github/workflows/qmk_userspace_publish.yml@main
-    if: always() && !cancelled()
+    if: needs.build.result == 'success'
     needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download binaries
+        uses: actions/download-artifact@v8
+        with:
+          name: Firmware
+
+      - name: Delete release
+        run: gh release delete latest --repo "$GITHUB_REPOSITORY" --cleanup-tag || true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate Release
+        uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          name: Latest QMK Firmware
+          tag_name: latest
+          fail_on_unmatched_files: false
+          draft: false
+          prerelease: false
+          files: |
+            *.hex
+            *.bin
+            *.uf2
