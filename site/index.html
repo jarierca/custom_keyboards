@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firmware — CRKBD / BM40</title>
+  <meta name="description" content="Descarga o flashea desde el navegador el firmware de tu Corne / CRKBD o BM40 HS RGB.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-board="crkbd">
+  <header class="topbar">
+    <a class="brand" href="./">jarierca<span>/custom_keyboards</span></a>
+    <div class="topbar-right">
+      <nav>
+        <a href="https://github.com/jarierca/custom_keyboards/actions" rel="noopener">Actions ↗</a>
+        <a href="https://github.com/jarierca/custom_keyboards" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="aria.language">
+        <button type="button" class="lang-button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="masthead">
+      <div class="masthead-copy">
+        <p class="kicker" data-i18n="hero.kicker">QMK userspace · 16 builds por teclado</p>
+        <h1 data-i18n-html="hero.title">Firmware para<br>CRKBD y BM40.</h1>
+        <p class="dek" data-i18n-html="hero.dek">Elige placa y variante. Descarga el <code>.hex</code> de la última release o flashealo directamente desde un navegador de escritorio basado en Chromium (Chrome, Edge, Brave, Opera, Vivaldi…).</p>
+      </div>
+      <figure class="board-art" aria-hidden="true">
+        <svg class="art art-crkbd" viewBox="0 0 640 224" role="img">
+          <path class="board-shape" d="M40 24H280Q292 24 292 36V138Q292 150 280 154V186Q278 206 258 206H158Q146 204 138 190L118 160Q112 150 100 150H40Q28 150 28 138V36Q28 24 40 24Z"/>
+          <path class="board-shape" d="M40 24H280Q292 24 292 36V138Q292 150 280 154V186Q278 206 258 206H158Q146 204 138 190L118 160Q112 150 100 150H40Q28 150 28 138V36Q28 24 40 24Z" transform="translate(640 0) scale(-1 1)"/>
+          <rect class="key" x="40" y="39" width="30" height="30" rx="3"/>
+          <text class="key-label" x="55.0" y="54.0" text-anchor="middle" dominant-baseline="central">Tab</text>
+          <rect class="key" x="76" y="39" width="30" height="30" rx="3"/>
+          <text class="key-label" x="91.0" y="54.0" text-anchor="middle" dominant-baseline="central">Q</text>
+          <rect class="key" x="112" y="34" width="30" height="30" rx="3"/>
+          <text class="key-label" x="127.0" y="49.0" text-anchor="middle" dominant-baseline="central">W</text>
+          <rect class="key" x="148" y="30" width="30" height="30" rx="3"/>
+          <text class="key-label" x="163.0" y="45.0" text-anchor="middle" dominant-baseline="central">E</text>
+          <rect class="key" x="184" y="34" width="30" height="30" rx="3"/>
+          <text class="key-label" x="199.0" y="49.0" text-anchor="middle" dominant-baseline="central">R</text>
+          <rect class="key" x="220" y="39" width="30" height="30" rx="3"/>
+          <text class="key-label" x="235.0" y="54.0" text-anchor="middle" dominant-baseline="central">T</text>
+          <rect class="key" x="40" y="75" width="30" height="30" rx="3"/>
+          <text class="key-label" x="55.0" y="90.0" text-anchor="middle" dominant-baseline="central">Sft</text>
+          <rect class="key" x="76" y="75" width="30" height="30" rx="3"/>
+          <text class="key-label" x="91.0" y="90.0" text-anchor="middle" dominant-baseline="central">A</text>
+          <rect class="key" x="112" y="70" width="30" height="30" rx="3"/>
+          <text class="key-label" x="127.0" y="85.0" text-anchor="middle" dominant-baseline="central">S</text>
+          <rect class="key" x="148" y="66" width="30" height="30" rx="3"/>
+          <text class="key-label" x="163.0" y="81.0" text-anchor="middle" dominant-baseline="central">D</text>
+          <rect class="key" x="184" y="70" width="30" height="30" rx="3"/>
+          <text class="key-label" x="199.0" y="85.0" text-anchor="middle" dominant-baseline="central">F</text>
+          <rect class="key" x="220" y="75" width="30" height="30" rx="3"/>
+          <text class="key-label" x="235.0" y="90.0" text-anchor="middle" dominant-baseline="central">G</text>
+          <rect class="key" x="40" y="111" width="30" height="30" rx="3"/>
+          <text class="key-label" x="55.0" y="126.0" text-anchor="middle" dominant-baseline="central">Ctl</text>
+          <rect class="key" x="76" y="111" width="30" height="30" rx="3"/>
+          <text class="key-label" x="91.0" y="126.0" text-anchor="middle" dominant-baseline="central">Z</text>
+          <rect class="key" x="112" y="106" width="30" height="30" rx="3"/>
+          <text class="key-label" x="127.0" y="121.0" text-anchor="middle" dominant-baseline="central">X</text>
+          <rect class="key" x="148" y="102" width="30" height="30" rx="3"/>
+          <text class="key-label" x="163.0" y="117.0" text-anchor="middle" dominant-baseline="central">C</text>
+          <rect class="key" x="184" y="106" width="30" height="30" rx="3"/>
+          <text class="key-label" x="199.0" y="121.0" text-anchor="middle" dominant-baseline="central">V</text>
+          <rect class="key" x="220" y="111" width="30" height="30" rx="3"/>
+          <text class="key-label" x="235.0" y="126.0" text-anchor="middle" dominant-baseline="central">B</text>
+          <rect class="key" x="166" y="147" width="30" height="30" rx="3"/>
+          <text class="key-label" x="181.0" y="162.0" text-anchor="middle" dominant-baseline="central">GUI</text>
+          <rect class="key" x="202" y="156" width="30" height="30" rx="3"/>
+          <text class="key-label" x="217.0" y="171.0" text-anchor="middle" dominant-baseline="central">Low</text>
+          <rect class="key" x="238" y="165" width="30" height="30" rx="3"/>
+          <text class="key-label" x="253.0" y="180.0" text-anchor="middle" dominant-baseline="central">Spc</text>
+          <rect class="key" x="390" y="39" width="30" height="30" rx="3"/>
+          <text class="key-label" x="405.0" y="54.0" text-anchor="middle" dominant-baseline="central">Y</text>
+          <rect class="key" x="426" y="34" width="30" height="30" rx="3"/>
+          <text class="key-label" x="441.0" y="49.0" text-anchor="middle" dominant-baseline="central">U</text>
+          <rect class="key" x="462" y="30" width="30" height="30" rx="3"/>
+          <text class="key-label" x="477.0" y="45.0" text-anchor="middle" dominant-baseline="central">I</text>
+          <rect class="key" x="498" y="34" width="30" height="30" rx="3"/>
+          <text class="key-label" x="513.0" y="49.0" text-anchor="middle" dominant-baseline="central">O</text>
+          <rect class="key" x="534" y="39" width="30" height="30" rx="3"/>
+          <text class="key-label" x="549.0" y="54.0" text-anchor="middle" dominant-baseline="central">P</text>
+          <rect class="key" x="570" y="39" width="30" height="30" rx="3"/>
+          <text class="key-label" x="585.0" y="54.0" text-anchor="middle" dominant-baseline="central">Bsp</text>
+          <rect class="key" x="390" y="75" width="30" height="30" rx="3"/>
+          <text class="key-label" x="405.0" y="90.0" text-anchor="middle" dominant-baseline="central">H</text>
+          <rect class="key" x="426" y="70" width="30" height="30" rx="3"/>
+          <text class="key-label" x="441.0" y="85.0" text-anchor="middle" dominant-baseline="central">J</text>
+          <rect class="key" x="462" y="66" width="30" height="30" rx="3"/>
+          <text class="key-label" x="477.0" y="81.0" text-anchor="middle" dominant-baseline="central">K</text>
+          <rect class="key" x="498" y="70" width="30" height="30" rx="3"/>
+          <text class="key-label" x="513.0" y="85.0" text-anchor="middle" dominant-baseline="central">L</text>
+          <rect class="key" x="534" y="75" width="30" height="30" rx="3"/>
+          <text class="key-label" x="549.0" y="90.0" text-anchor="middle" dominant-baseline="central">Ñ</text>
+          <rect class="key" x="570" y="75" width="30" height="30" rx="3"/>
+          <text class="key-label" x="585.0" y="90.0" text-anchor="middle" dominant-baseline="central">´</text>
+          <rect class="key" x="390" y="111" width="30" height="30" rx="3"/>
+          <text class="key-label" x="405.0" y="126.0" text-anchor="middle" dominant-baseline="central">N</text>
+          <rect class="key" x="426" y="106" width="30" height="30" rx="3"/>
+          <text class="key-label" x="441.0" y="121.0" text-anchor="middle" dominant-baseline="central">M</text>
+          <rect class="key" x="462" y="102" width="30" height="30" rx="3"/>
+          <text class="key-label" x="477.0" y="117.0" text-anchor="middle" dominant-baseline="central">,</text>
+          <rect class="key" x="498" y="106" width="30" height="30" rx="3"/>
+          <text class="key-label" x="513.0" y="121.0" text-anchor="middle" dominant-baseline="central">.</text>
+          <rect class="key" x="534" y="111" width="30" height="30" rx="3"/>
+          <text class="key-label" x="549.0" y="126.0" text-anchor="middle" dominant-baseline="central">-</text>
+          <rect class="key" x="570" y="111" width="30" height="30" rx="3"/>
+          <text class="key-label" x="585.0" y="126.0" text-anchor="middle" dominant-baseline="central">Rsh</text>
+          <rect class="key" x="372" y="165" width="30" height="30" rx="3"/>
+          <text class="key-label" x="387.0" y="180.0" text-anchor="middle" dominant-baseline="central">Ent</text>
+          <rect class="key" x="408" y="156" width="30" height="30" rx="3"/>
+          <text class="key-label" x="423.0" y="171.0" text-anchor="middle" dominant-baseline="central">Rai</text>
+          <rect class="key" x="444" y="147" width="30" height="30" rx="3"/>
+          <text class="key-label" x="459.0" y="162.0" text-anchor="middle" dominant-baseline="central">Alt</text>
+          <rect class="oled" x="258" y="42" width="18" height="68" rx="3"/>
+          <line class="oled-line" x1="262" y1="52" x2="272" y2="52"/>
+          <line class="oled-line" x1="262" y1="59" x2="269" y2="59"/>
+          <rect class="oled" x="364" y="42" width="18" height="68" rx="3"/>
+          <line class="oled-line" x1="368" y1="52" x2="378" y2="52"/>
+          <line class="oled-line" x1="368" y1="59" x2="375" y2="59"/>
+          <rect class="port" x="264" y="17" width="12" height="8" rx="2"/>
+          <rect class="port" x="364" y="17" width="12" height="8" rx="2"/>
+          <circle class="jack" cx="270" cy="122" r="4"/>
+          <circle class="jack" cx="362" cy="122" r="4"/>
+          </svg>
+        <svg class="art art-bm40" viewBox="0 0 520 178" role="img">
+          <rect class="board-shape" x="62" y="16" width="396" height="148" rx="8"/>
+          <rect class="key" x="76.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="107.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="138.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="169.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="200.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="231.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="262.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="293.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="324.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="355.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="386.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="417.5" y="30" width="26" height="26" rx="3"/>
+          <rect class="key" x="76.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="107.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="138.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="169.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="200.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="231.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="262.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="293.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="324.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="355.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="386.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="417.5" y="61" width="26" height="26" rx="3"/>
+          <rect class="key" x="76.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="107.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="138.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="169.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="200.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="231.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="262.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="293.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="324.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="355.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="386.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="417.5" y="92" width="26" height="26" rx="3"/>
+          <rect class="key" x="76.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="107.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="138.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="169.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="200.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key space" x="231.5" y="123" width="57" height="26" rx="3"/>
+          <rect class="key" x="293.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="324.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="355.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="386.5" y="123" width="26" height="26" rx="3"/>
+          <rect class="key" x="417.5" y="123" width="26" height="26" rx="3"/>
+        </svg>
+        <figcaption class="art-caption">
+          <span class="art-caption-crkbd" data-i18n="art.crkbd">42 teclas · split · OLED</span>
+          <span class="art-caption-bm40" data-i18n="art.bm40">47 teclas · ortho · RGB matrix</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="sheet" id="build">
+      <div class="sheet-row">
+        <div class="sheet-section">
+          <h2><span class="step-num">01</span> <span class="step-text" data-i18n="sec.board">Placa</span></h2>
+          <div id="boards" class="board-list" role="radiogroup" aria-label="Teclado" data-i18n-aria-label="aria.board"></div>
+        </div>
+        <div class="sheet-section">
+          <h2><span class="step-num">02</span> <span class="step-text" data-i18n="sec.variant">Variante</span></h2>
+          <div id="features" class="feature-grid" aria-label="Variante" data-i18n-aria-label="aria.variant"></div>
+          <ul id="boardNotes" class="notes"></ul>
+        </div>
+      </div>
+
+      <div class="sheet-row output-row">
+        <div class="sheet-section">
+          <h2><span class="step-num">03</span> <span class="step-text" data-i18n="sec.output">Salida</span></h2>
+          <dl class="build-summary">
+            <div>
+              <dt>Keymap</dt>
+              <dd><strong id="buildName">jarierca</strong></dd>
+            </div>
+            <div>
+              <dt data-i18n="summary.file">Archivo</dt>
+              <dd><code id="fileName">—</code></dd>
+            </div>
+            <div>
+              <dt data-i18n="summary.target">Objetivo QMK</dt>
+              <dd><code id="targetName">—</code></dd>
+            </div>
+          </dl>
+          <div class="actions">
+            <button id="flashButton" class="btn btn-primary" type="button">Flashear desde el navegador</button>
+            <a id="downloadLink" class="btn btn-secondary" download data-i18n="output.download">Descargar .hex</a>
+          </div>
+          <p class="browser-note" data-i18n="output.browserNote">Flasheo web: requiere un navegador de escritorio basado en Chromium (Chrome, Edge, Brave, Opera, Vivaldi…).</p>
+          <p class="release-status" id="releaseStatus">Consultando última release…</p>
+
+          <div class="progress" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+          <div id="statusMessage" class="status" role="status" aria-live="polite"></div>
+
+          <details class="log-wrap">
+            <summary data-i18n="output.logSummary">Registro de consola</summary>
+            <pre id="log" class="log"></pre>
+          </details>
+
+          <div class="local-file">
+            <label for="localFile" data-i18n-html="local.label">¿No baja la release? Carga un <code>.hex</code> local para flashear.</label>
+            <div class="local-file-controls">
+              <input id="localFile" type="file" accept=".hex,text/plain">
+              <button id="clearLocalFile" class="btn btn-small" type="button" hidden data-i18n="local.clear">Quitar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-row output-row">
+        <div class="sheet-section map-section">
+          <div class="map-head">
+            <h2><span class="step-num">04</span> <span class="step-text" data-i18n="sec.map">Mapeo y probador</span></h2>
+            <div class="map-controls">
+              <div id="viewTabs" class="layer-tabs view-tabs" role="tablist" aria-label="Vista" data-i18n-aria-label="aria.view"></div>
+              <div id="layerTabs" class="layer-tabs" role="tablist" aria-label="Capa" data-i18n-aria-label="aria.layer"></div>
+              <div id="testerControls" class="tester-controls" hidden>
+                <button id="testerClear" class="btn btn-small" type="button" data-i18n="layerTester.clear">Limpiar</button>
+              </div>
+            </div>
+          </div>
+          <p class="tester-hint" id="testerState" hidden data-i18n="tester.state">Captura activa: pulsa directamente cualquier tecla para ver qué evento envía el navegador. Cada capa guarda sus propias teclas en verde: si pulsas una tecla que pertenece a otra capa, la verás marcada al cambiar a ella. Cambia de capa con las pestañas para ver las etiquetas de cada mapeo; las teclas atenuadas (Lower, Raise, Mouse, vacías) no emiten un evento HID propio.</p>
+          <div id="keymapView" class="keymap-view"></div>
+          <p id="mapNote" class="map-note"></p>
+          <div id="testerPanel" hidden>
+            <div class="tester-readout">
+              <div><span data-i18n="tester.last">Última tecla</span><strong id="testerKey">—</strong></div>
+              <div><span>event.code</span><code id="testerCode">—</code></div>
+              <div><span>event.key</span><code id="testerRawKey">—</code></div>
+              <div><span>keyCode</span><code id="testerKeyCode">—</code></div>
+            </div>
+            <ol id="testerLog" class="tester-log" aria-live="polite"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manual">
+      <h2 class="manual-title" data-i18n="manual.title">Antes de flashear</h2>
+      <div class="manual-grid">
+        <div class="manual-item">
+          <span class="manual-num">A</span>
+          <p data-i18n-html="manual.a"><strong>Navegador.</strong> Hace falta un navegador de escritorio basado en <strong>Chromium</strong> (Chrome, Edge, Brave, Opera, Vivaldi…); Firefox y Safari no soportan WebUSB/WebSerial. El flasheo usa WebUSB (BM40) o WebSerial (CRKBD) y necesita HTTPS; GitHub Pages lo cumple. En móvil no funciona.</p>
+        </div>
+        <div class="manual-item">
+          <span class="manual-num">B</span>
+          <p data-i18n-html="manual.b"><strong>CRKBD.</strong> Conecta una sola mitad. Entra en el bootloader con <code>QK_BOOT</code> (capa Extend) o manteniendo <code>Q</code>/<code>P</code> al conectar. Elige el puerto serie que aparezca y repite con la otra mitad.</p>
+        </div>
+        <div class="manual-item">
+          <span class="manual-num">C</span>
+          <p data-i18n-html="manual.c"><strong>BM40.</strong> Entra en el bootloader DFU con <code>QK_BOOT</code> o el botón BOOT. Al pulsar Flashear aparecerá el dispositivo Atmel <code>03eb:2ff4</code>. En Linux puede hacer falta una regla udev.</p>
+        </div>
+        <div class="manual-item">
+          <span class="manual-num">D</span>
+          <p data-i18n-html="manual.d"><strong>Anti-AFK.</strong> Envía <code>KC_F13</code> cada 60 s sin actividad. En CRKBD el modo activo se indica con texto en el OLED; en BM40, al no tener pantalla, se indica con el parpadeo blanco de la barra espaciadora de 2u. Si el flasheo web falla, usa el <code>.hex</code> con <code>qmk flash</code>, QMK Toolbox, <code>dfu-programmer</code> o <code>avrdude</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="licenses" aria-labelledby="licenses-title">
+      <h2 class="manual-title" id="licenses-title" data-i18n="licenses.title">Licencias y créditos</h2>
+      <div class="license-list">
+        <div class="license-item">
+          <div class="license-head">
+            <strong data-i18n="licenses.web.title">Web, firmware y keymaps de este repositorio</strong>
+            <span class="license-tag">GPL-3.0</span>
+          </div>
+          <p data-i18n-html="licenses.web.text">Código de la web (<code>site/</code>), firmware, keymaps y userspace © jarierca, bajo la GNU General Public License v3.0 del <a href="https://github.com/jarierca/custom_keyboards/blob/master/LICENSE" rel="noopener">LICENSE</a> del repositorio. Los archivos propios de firmware conservan además sus cabeceras GPL-2.0-or-later.</p>
+        </div>
+        <div class="license-item">
+          <div class="license-head">
+            <strong data-i18n="licenses.qmk.title">QMK Firmware</strong>
+            <span class="license-tag">GPL-2.0</span>
+          </div>
+          <p data-i18n-html="licenses.qmk.text">Los <code>.hex</code> se compilan con <a href="https://github.com/qmk/qmk_firmware" rel="noopener">QMK Firmware</a> © QMK contributors, distribuido bajo GPL-2.0. Sus componentes incluidos (como LUFA) mantienen sus licencias compatibles respectivas; consulta los archivos <code>LICENSE</code>, <code>license_GPLv2.md</code> y <code>license_Modified_BSD.md</code> de QMK.</p>
+        </div>
+        <div class="license-item">
+          <div class="license-head">
+            <strong data-i18n="licenses.libs.title">Librerías y recursos de la web</strong>
+            <span class="license-tag" data-i18n="licenses.libs.tag">Sin dependencias externas</span>
+          </div>
+          <p data-i18n-html="licenses.libs.text">La web es HTML, CSS y JavaScript propios: no incluye frameworks, librerías ni fuentes externas. Usa fuentes del sistema y APIs nativas del navegador (WebUSB, WebSerial, Fetch y eventos de teclado), que no se redistribuyen.</p>
+        </div>
+        <div class="license-item">
+          <div class="license-head">
+            <strong data-i18n="licenses.services.title">Servicios y herramientas externas</strong>
+            <span class="license-tag" data-i18n="licenses.services.tag">No incluidos</span>
+          </div>
+          <p data-i18n-html="licenses.services.text">Las releases, el despliegue y la API son de <a href="https://github.com/" rel="noopener">GitHub</a> (sus propios términos). Las herramientas de flasheo alternativas mencionadas (<code>qmk</code>, QMK Toolbox, <code>dfu-programmer</code>, <code>avrdude</code>) no forman parte de esta web y se rigen por sus respectivas licencias. Los nombres Corne/CRKBD y BM40 pertenecen a sus fabricantes.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <span>jarierca · QMK userspace</span>
+    <span class="footer-links">
+      <a href="https://github.com/jarierca/custom_keyboards" rel="noopener" data-i18n="footer.repo">Repositorio</a>
+      <a href="https://github.com/jarierca/custom_keyboards/actions" rel="noopener">GitHub Actions</a>
+      <a href="https://github.com/jarierca/custom_keyboards/releases" rel="noopener">Releases</a>
+    </span>
+  </footer>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

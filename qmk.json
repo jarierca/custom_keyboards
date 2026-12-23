@@ -1,21 +1,133 @@
 {
     "userspace_version": "1.0",
     "build_targets": [
-        ["crkbd/rev1", "jarierca"],
-        ["crkbd/rev1", "jarierca_multilang"],
-        ["crkbd/rev1", "jarierca_mouse"],
-        ["crkbd/rev1", "jarierca_multilang_mouse"],
-        ["crkbd/rev1", "jarierca_antiafk"],
-        ["crkbd/rev1", "jarierca_multilang_antiafk"],
-        ["crkbd/rev1", "jarierca_mouse_antiafk"],
-        ["crkbd/rev1", "jarierca_multilang_mouse_antiafk"],
-        ["crkbd/rev1", "jarierca_via"],
-        ["crkbd/rev1", "jarierca_multilang_via"],
-        ["crkbd/rev1", "jarierca_mouse_via"],
-        ["crkbd/rev1", "jarierca_multilang_mouse_via"],
-        ["crkbd/rev1", "jarierca_antiafk_via"],
-        ["crkbd/rev1", "jarierca_multilang_antiafk_via"],
-        ["crkbd/rev1", "jarierca_mouse_antiafk_via"],
-        ["crkbd/rev1", "jarierca_multilang_mouse_antiafk_via"]
+        [
+            "crkbd/rev1",
+            "jarierca"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_mouse"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang_mouse"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_antiafk"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang_antiafk"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_mouse_antiafk"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang_mouse_antiafk"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_via"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang_via"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_mouse_via"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang_mouse_via"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_antiafk_via"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang_antiafk_via"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_mouse_antiafk_via"
+        ],
+        [
+            "crkbd/rev1",
+            "jarierca_multilang_mouse_antiafk_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_mouse"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang_mouse"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_antiafk"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang_antiafk"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_mouse_antiafk"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang_mouse_antiafk"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_mouse_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang_mouse_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_antiafk_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang_antiafk_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_mouse_antiafk_via"
+        ],
+        [
+            "kprepublic/bm40hsrgb/rev2",
+            "jarierca_multilang_mouse_antiafk_via"
+        ]
     ]
 }

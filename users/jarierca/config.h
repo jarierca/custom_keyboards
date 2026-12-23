@@ -1,5 +1,14 @@
 #pragma once
 
+#ifdef KEYBOARD_kprepublic_bm40hsrgb_rev2
+/* BM40 variant: no OLED, per-key RGB matrix. */
+#    define JARIERCA_BM40
+/* Index of the 2u spacebar (matrix [3,5]) in the BM40 rev2 RGB matrix layout. */
+#    define JARIERCA_ANTIAFK_LED_INDEX 41
+/* White blink used as the Anti-AFK active indicator on BM40 (no OLED). */
+#    define JARIERCA_ANTIAFK_BLINK_MS 500
+#endif
+
 /* We do not use one-shot keys. */
 #define NO_ACTION_ONESHOT
 
@@ -24,7 +33,9 @@
 #    define RGBLIGHT_EFFECT_RGB_TEST
 #    define RGBLIGHT_EFFECT_ALTERNATING
 #    define RGBLIGHT_EFFECT_TWINKLE
-#    define RGBLIGHT_LIMIT_VAL 120
+#    ifndef RGBLIGHT_LIMIT_VAL
+#        define RGBLIGHT_LIMIT_VAL 120
+#    endif
 #    define RGBLIGHT_HUE_STEP 10
 #    define RGBLIGHT_SAT_STEP 17
 #    define RGBLIGHT_VAL_STEP 17

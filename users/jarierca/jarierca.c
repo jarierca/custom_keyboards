@@ -209,6 +209,20 @@ void housekeeping_task_user(void) {
 }
 #endif  // JARIERCA_ANTIAFK
 
+#if defined(JARIERCA_ANTIAFK) && defined(JARIERCA_BM40) && defined(RGB_MATRIX_ENABLE)
+bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
+    if (!antiafk_enabled) {
+        return false;
+    }
+    // No OLED on BM40: blink the 2u spacebar white while Anti-AFK is active.
+    const bool blink_on = ((timer_read32() / JARIERCA_ANTIAFK_BLINK_MS) & 1) == 0;
+    if (blink_on && JARIERCA_ANTIAFK_LED_INDEX >= led_min && JARIERCA_ANTIAFK_LED_INDEX < led_max) {
+        rgb_matrix_set_color(JARIERCA_ANTIAFK_LED_INDEX, 255, 255, 255);
+    }
+    return false;
+}
+#endif
+
 #ifdef OLED_ENABLE
 
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {

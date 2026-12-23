@@ -45,11 +45,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [JR_LOWER] = LAYOUT_split_3x6_3(
     //,-----------------------------------------------------.                    ,-----------------------------------------------------.
-        KC_ESC,  KC_F1,   KC_F2,   KC_F3,   KC_F4,  KC_PAUS,                       KC_INS,  KC_HOME, KC_UP,   KC_END,  KC_PGUP, KC_BSPC,
+        KC_ESC,  KC_F1,   KC_F2,   KC_F3,   KC_F4,  KC_APP,                       KC_INS,  KC_HOME, KC_UP,   KC_END,  KC_PGUP, KC_BSPC,
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
         KC_LSFT, KC_F5,   KC_F6,   KC_F7,   KC_F8,  KC_PSCR,                       KC_DEL,  KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, ES_DIAE,
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        KC_LCTL, KC_F9,   KC_F10,  KC_F11,  KC_F12, KC_APP,                     LCTL(KC_C), LCTL(KC_V), ES_SCLN, ES_COLN, ES_UNDS, KC_RSFT,
+        KC_LCTL, KC_F9,   KC_F10,  KC_F11,  KC_F12, KC_NO,                     LCTL(KC_C), LCTL(KC_V), ES_SCLN, ES_COLN, ES_UNDS, KC_RSFT,
     //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                             KC_LGUI, _______,  KC_SPC,     KC_ENT, _______, KC_LALT
                                         //`--------------------------'  `--------------------------'

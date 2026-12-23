@@ -1,0 +1,3 @@
+USER_NAME := jarierca
+MOUSEKEY_ENABLE = no
+VIA_ENABLE = yes
