@@ -9,16 +9,44 @@
   --pcb-soft: #dbe7df;
   --amber: #b2541c;
   --bad: #a6261f;
+  --key-fn: #efede6;
+  --pcb-ink: #124a36;
+  --mouse-bg: #f3e5d8;
+  --mouse-ink: #7a3510;
+  --on-accent: #f1f6f2;
+  --oled-fill: #1f6b4f;
+  --oled-line: #d8ecdf;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+html[data-theme="dark"] {
+  --paper: #111512;
+  --paper-2: #1a211b;
+  --ink: #e6ede5;
+  --ink-soft: #9ca89b;
+  --line: #2b352c;
+  --line-strong: #5a6859;
+  --pcb: #74c69d;
+  --pcb-soft: #1e3628;
+  --amber: #e7a467;
+  --bad: #ff8a80;
+  --key-fn: #1b241c;
+  --pcb-ink: #bfe6d0;
+  --mouse-bg: #33261a;
+  --mouse-ink: #f0b47a;
+  --on-accent: #0d1410;
+  --oled-fill: #2e7d5a;
+  --oled-line: #e4f5ea;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
 
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: light; }
 
 body {
   margin: 0;
@@ -105,6 +133,19 @@ a:hover { text-decoration-color: var(--pcb); }
   background: var(--ink);
   color: var(--paper);
 }
+.theme-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  padding: 4px 7px;
+}
+.theme-button svg {
+  display: block;
+}
+.theme-button[aria-pressed="true"] {
+  color: var(--paper);
+}
 .topbar nav a { text-decoration: none; }
 .topbar nav a:hover { color: var(--pcb); text-decoration: underline; }
 
@@ -177,12 +218,12 @@ body[data-board="bm40"] .art-bm40 { display: block; }
 }
 
 .oled {
-  fill: var(--pcb);
-  stroke: var(--pcb);
+  fill: var(--oled-fill);
+  stroke: var(--oled-fill);
 }
 
 .oled-line {
-  stroke: #d8ecdf;
+  stroke: var(--oled-line);
   stroke-width: 1.2;
   stroke-linecap: round;
 }
@@ -685,32 +726,32 @@ body[data-board="bm40"].antiafk-on .art .key.space {
 }
 
 .mkey.mod { background: var(--paper-2); }
-.mkey.fn { background: #efede6; color: var(--ink-soft); }
+.mkey.fn { background: var(--key-fn); color: var(--ink-soft); }
 .mkey.layer {
   border-color: var(--pcb);
   border-bottom-color: var(--pcb);
   background: var(--pcb-soft);
-  color: #124a36;
+  color: var(--pcb-ink);
   font-weight: 700;
 }
 .mkey.mouse {
   border-color: var(--amber);
   border-bottom-color: var(--amber);
-  background: #f3e5d8;
-  color: #7a3510;
+  background: var(--mouse-bg);
+  color: var(--mouse-ink);
   font-weight: 700;
 }
 .mkey.toggle {
   border-color: var(--pcb);
   border-bottom-color: var(--pcb);
   background: var(--pcb);
-  color: #f1f6f2;
+  color: var(--on-accent);
   font-weight: 700;
 }
 .mkey.boot {
   border-color: var(--amber);
   border-bottom-color: var(--amber);
-  color: #7a3510;
+  color: var(--amber);
 }
 .mkey.none {
   border-style: dashed;
@@ -757,7 +798,7 @@ body[data-board="bm40"].antiafk-on .art .key.space {
   background: var(--pcb) !important;
   border-color: var(--pcb) !important;
   border-bottom-color: var(--pcb) !important;
-  color: #f1f6f2 !important;
+  color: var(--on-accent) !important;
 }
 .mkey.is-last { outline: 2px solid var(--amber); outline-offset: 1px; }
 .tester-readout {
@@ -812,6 +853,48 @@ body[data-board="bm40"].antiafk-on .art .key.space {
   color: var(--ink-soft);
 }
 .tester-log li strong { color: var(--ink); }
+
+/* Galería */
+
+.gallery {
+  margin: 34px 0 0;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.gallery figure { margin: 0; min-width: 0; }
+.gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--ink);
+  background: var(--paper-2);
+}
+.gallery figcaption {
+  margin-top: 6px;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+/* Ajustes de modo oscuro */
+
+html[data-theme="dark"] .board-card[aria-checked="true"] {
+  background: var(--pcb-soft);
+  color: var(--ink);
+  border-color: var(--pcb);
+}
+html[data-theme="dark"] .board-card[aria-checked="true"] .board-index,
+html[data-theme="dark"] .board-card[aria-checked="true"] .board-sub {
+  color: var(--ink-soft);
+}
+html[data-theme="dark"] .board-card[aria-checked="true"] .board-marker {
+  border-color: var(--pcb);
+}
 
 /* ---------- Manual ---------- */
 
@@ -936,6 +1019,7 @@ body[data-board="bm40"].antiafk-on .art .key.space {
   .topbar nav { gap: 12px; }
   .sheet-section { padding: 18px; }
   .feature-grid, .manual-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
   .tester-readout { grid-template-columns: 1fr 1fr; }
   .tester-readout > div:nth-child(2n) { border-right: 0; }
   .tester-readout > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }

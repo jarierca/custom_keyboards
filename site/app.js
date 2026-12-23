@@ -56,8 +56,17 @@ function getInitialLanguage() {
 
 const I18N = (typeof window !== 'undefined' && window.I18N) ? window.I18N : { es: {}, en: {} };
 
+function getInitialTheme() {
+  try {
+    const saved = localStorage.getItem('jarierca_theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch (_) { /* localStorage unavailable */ }
+  return 'light';
+}
+
 const state = {
   lang: getInitialLanguage(),
+  theme: getInitialTheme(),
   boardId: 'crkbd',
   features: { multilang: false, mouse: false, antiafk: false, via: false },
   release: { status: 'loading', assets: new Map(), error: null },
@@ -110,6 +119,9 @@ function applyStaticTranslations() {
   for (const node of document.querySelectorAll('[data-i18n-aria-label]')) {
     node.setAttribute('aria-label', t(node.dataset.i18nAriaLabel));
   }
+  for (const node of document.querySelectorAll('[data-i18n-title]')) {
+    node.setAttribute('title', t(node.dataset.i18nTitle));
+  }
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.setAttribute('aria-pressed', button.dataset.lang === state.lang ? 'true' : 'false');
   }
@@ -125,6 +137,19 @@ function setLanguage(lang, persist = true) {
   renderBoards();
   renderFeatures();
   updateBuildView();
+}
+
+function applyTheme(theme, persist = true) {
+  if (theme !== 'light' && theme !== 'dark') return;
+  state.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
+  if (persist) {
+    try { localStorage.setItem('jarierca_theme', theme); } catch (_) { /* ignore */ }
+  }
+  for (const button of document.querySelectorAll('[data-theme-choice]')) {
+    button.setAttribute('aria-pressed', button.dataset.themeChoice === theme ? 'true' : 'false');
+  }
 }
 
 function el(tag, attrs = {}, children = []) {
@@ -1305,6 +1330,7 @@ function clearTester() {
 /* --------------------------------- Init ---------------------------------- */
 
 function init() {
+  applyTheme(state.theme, false);
   applyStaticTranslations();
   renderBoards();
   renderFeatures();
@@ -1312,6 +1338,9 @@ function init() {
 
   for (const button of document.querySelectorAll('[data-lang]')) {
     button.addEventListener('click', () => setLanguage(button.dataset.lang));
+  }
+  for (const button of document.querySelectorAll('[data-theme-choice]')) {
+    button.addEventListener('click', () => applyTheme(button.dataset.themeChoice));
   }
 
   $('flashButton').addEventListener('click', handleFlash);
