@@ -38,6 +38,46 @@ const BOARDS = {
   },
 };
 
+const FLASH_MAX = 28672;
+const FIRMWARE_SIZES = {
+  crkbd: {
+    jarierca: 21810,
+    jarierca_antiafk: 22018,
+    jarierca_antiafk_via: 24348,
+    jarierca_mouse: 23204,
+    jarierca_mouse_antiafk: 23414,
+    jarierca_mouse_antiafk_via: 25726,
+    jarierca_mouse_via: 25500,
+    jarierca_multilang: 22114,
+    jarierca_multilang_antiafk: 22364,
+    jarierca_multilang_antiafk_via: 24732,
+    jarierca_multilang_mouse: 23516,
+    jarierca_multilang_mouse_antiafk: 23758,
+    jarierca_multilang_mouse_antiafk_via: 26096,
+    jarierca_multilang_mouse_via: 25854,
+    jarierca_multilang_via: 24488,
+    jarierca_via: 24138,
+  },
+  bm40: {
+    jarierca: 22424,
+    jarierca_antiafk: 22690,
+    jarierca_antiafk_via: 25298,
+    jarierca_mouse: 23808,
+    jarierca_mouse_antiafk: 24084,
+    jarierca_mouse_antiafk_via: 26612,
+    jarierca_mouse_via: 26400,
+    jarierca_multilang: 22600,
+    jarierca_multilang_antiafk: 22868,
+    jarierca_multilang_antiafk_via: 25538,
+    jarierca_multilang_mouse: 23984,
+    jarierca_multilang_mouse_antiafk: 24264,
+    jarierca_multilang_mouse_antiafk_via: 26852,
+    jarierca_multilang_mouse_via: 26600,
+    jarierca_multilang_via: 25246,
+    jarierca_via: 25044,
+  },
+};
+
 const FEATURE_DEFS = [
   { id: 'multilang', labelKey: 'feature.multilang.label', hintKey: 'feature.multilang.hint' },
   { id: 'mouse', labelKey: 'feature.mouse.label', hintKey: 'feature.mouse.hint' },
@@ -173,13 +213,28 @@ function currentBoard() {
   return BOARDS[state.boardId];
 }
 
-function currentKeymap() {
+function keymapNameFor(features) {
   let name = 'jarierca';
-  if (state.features.multilang) name += '_multilang';
-  if (state.features.mouse) name += '_mouse';
-  if (state.features.antiafk) name += '_antiafk';
-  if (state.features.via) name += '_via';
+  if (features.multilang) name += '_multilang';
+  if (features.mouse) name += '_mouse';
+  if (features.antiafk) name += '_antiafk';
+  if (features.via) name += '_via';
   return name;
+}
+
+function currentKeymap() {
+  return keymapNameFor(state.features);
+}
+
+function formatBytes(bytes) {
+  return String(Math.round(bytes)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+function formatPercent(percent) {
+  return new Intl.NumberFormat(state.lang === 'es' ? 'es-ES' : 'en-US', {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  }).format(percent);
 }
 
 function currentFileName() {
@@ -272,6 +327,7 @@ function renderFeatures() {
       el('span', {}, [
         el('strong', { text: label }),
         el('small', { text: hint }),
+        el('small', { class: 'feature-cost', 'data-feature-cost': feature.id }),
       ]),
     ]);
     container.append(wrapper);
@@ -318,6 +374,25 @@ function updateBuildView() {
   } else {
     releaseNode.textContent = t('release.error', { error: state.release.error });
     releaseNode.className = 'release-status warn';
+  }
+
+  const used = FIRMWARE_SIZES[state.boardId][keymap];
+  $('flashUsage').textContent = `${formatBytes(used)} / ${formatBytes(FLASH_MAX)} B`;
+  $('flashPercent').textContent = `· ${formatPercent((used / FLASH_MAX) * 100)} %`;
+
+  for (const feature of FEATURE_DEFS) {
+    const withFeature = { ...state.features, [feature.id]: true };
+    const withoutFeature = { ...state.features, [feature.id]: false };
+    const sizes = FIRMWARE_SIZES[state.boardId];
+    const delta = sizes[keymapNameFor(withFeature)] - sizes[keymapNameFor(withoutFeature)];
+    const sign = delta > 0 ? '+' : '';
+    const node = document.querySelector(`[data-feature-cost="${feature.id}"]`);
+    if (node) {
+      node.textContent = t('feature.cost', {
+        percent: `${sign}${formatPercent((delta / FLASH_MAX) * 100)}`,
+        bytes: `${sign}${formatBytes(delta)}`,
+      });
+    }
   }
 
   updateLocalFileUi();
@@ -906,6 +981,275 @@ function getKeymapLayers() {
   return layers;
 }
 
+let crkbdCaseFilterId = 0;
+
+function crkbdCaseSvg() {
+  const ns = 'http://www.w3.org/2000/svg';
+  const id = `kb-case-filter-${++crkbdCaseFilterId}`;
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'kb-case');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('aria-hidden', 'true');
+  const defs = document.createElementNS(ns, 'defs');
+  defs.innerHTML = `
+    <filter id="${id}" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.3" result="outer"/>
+      <feComposite in="outer" in2="SourceAlpha" operator="out" result="ringMask"/>
+      <feFlood class="kb-case-fill" result="fill"/>
+      <feComposite in="fill" in2="SourceAlpha" operator="in" result="filled"/>
+      <feFlood class="kb-case-stroke" result="stroke"/>
+      <feComposite in="stroke" in2="ringMask" operator="in" result="ring"/>
+      <feMerge>
+        <feMergeNode in="filled"/>
+        <feMergeNode in="ring"/>
+      </feMerge>
+    </filter>`;
+  const group = document.createElementNS(ns, 'g');
+  group.setAttribute('class', 'kb-case-shapes');
+  group.setAttribute('filter', `url(#${id})`);
+  svg.append(defs, group);
+  return svg;
+}
+
+function keyGeometry(key, halfRect) {
+  const r = key.getBoundingClientRect();
+  const style = getComputedStyle(key);
+  let angle = 0;
+  if (style.transform && style.transform !== 'none') {
+    const m = new DOMMatrixReadOnly(style.transform);
+    angle = Math.atan2(m.b, m.a);
+  }
+  return {
+    cx: r.left + r.width / 2 - halfRect.left,
+    cy: r.top + r.height / 2 - halfRect.top,
+    w: key.offsetWidth,
+    h: key.offsetHeight,
+    angle,
+  };
+}
+
+function rotatedCorners(geom, expand = 0) {
+  const c = Math.cos(geom.angle);
+  const s = Math.sin(geom.angle);
+  const hw = geom.w / 2 + expand;
+  const hh = geom.h / 2 + expand;
+  return [
+    [-hw, -hh],
+    [hw, -hh],
+    [hw, hh],
+    [-hw, hh],
+  ].map(([x, y]) => ({
+    x: geom.cx + x * c - y * s,
+    y: geom.cy + x * s + y * c,
+  }));
+}
+
+function updateCrkbdCases(root) {
+  const scope = root || document;
+  const ns = 'http://www.w3.org/2000/svg';
+  for (const half of scope.querySelectorAll('.kb-half')) {
+    const svg = half.querySelector('.kb-case');
+    const group = svg && svg.querySelector('.kb-case-shapes');
+    if (!svg || !group) continue;
+    const hr = half.getBoundingClientRect();
+    if (!hr.width || !hr.height) continue;
+    const isRight = half.classList.contains('right');
+    const mainKeys = Array.from(half.querySelectorAll('.kb-grid .mkey'));
+    const thumbKeys = Array.from(half.querySelectorAll('.kb-thumbs .mkey'));
+    if (!mainKeys.length) continue;
+
+    const mainRects = mainKeys.map((key) => {
+      const r = key.getBoundingClientRect();
+      return { x: r.left - hr.left, y: r.top - hr.top, w: r.width, h: r.height };
+    });
+    const keySize = mainRects[0].w;
+    const keysStart = Math.min(...mainRects.map((r) => r.x));
+    const keysEnd = Math.max(...mainRects.map((r) => r.x + r.w));
+    const mainBottom = Math.max(...mainRects.map((r) => r.y + r.h));
+
+    const moduleX = isRight ? keysStart - 4 - keySize : keysEnd + 4;
+    const moduleY = 27;
+    let stripLeft = moduleX - 8;
+    let stripRight = moduleX + keySize + 8;
+    const stripTop = moduleY - 8;
+    let stripBottom = mainBottom + 36;
+
+    const thumbPolygons = thumbKeys.map((key) => rotatedCorners(keyGeometry(key, hr), 8));
+    const innerThumbIdx = isRight ? 0 : thumbPolygons.length - 1;
+    if (thumbPolygons.length) {
+      const corners = thumbPolygons[innerThumbIdx];
+      // Meet the innermost thumb at its extreme corner: a single clean corner,
+      // instead of a notch where the module edge and the thumb outline cross.
+      const extreme = corners.reduce((best, p) => {
+        if (isRight) return p.x < best.x ? p : best;
+        return p.x > best.x ? p : best;
+      }, corners[0]);
+      if (isRight) stripLeft = Math.min(stripLeft, extreme.x);
+      else stripRight = Math.max(stripRight, extreme.x);
+      stripBottom = extreme.y;
+    }
+
+    const shapes = [];
+    for (const key of mainKeys) {
+      const corners = rotatedCorners(keyGeometry(key, hr), 8);
+      const poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('points', corners.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+      shapes.push(poly);
+    }
+    for (const corners of thumbPolygons) {
+      const poly = document.createElementNS(ns, 'polygon');
+      poly.setAttribute('points', corners.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+      shapes.push(poly);
+    }
+
+    // Fill the small concave notches where adjacent rotated thumbs meet at the bottom.
+    if (thumbPolygons.length > 1) {
+      const ordered = isRight ? [...thumbPolygons].reverse() : thumbPolygons;
+      for (let i = 0; i < ordered.length - 1; i++) {
+        const prev = ordered[i];
+        const next = ordered[i + 1];
+        const prevInner = isRight ? prev[3] : prev[2];
+        const bl = next[3];
+        const br = next[2];
+        const minX = Math.min(bl.x, br.x);
+        const maxX = Math.max(bl.x, br.x);
+        if (prevInner.x < minX - 0.5 || prevInner.x > maxX + 0.5) continue;
+        const tNext = (prevInner.x - bl.x) / (br.x - bl.x);
+        const yNext = bl.y + (br.y - bl.y) * tNext;
+        if (yNext >= prevInner.y - 0.2) continue;
+        const x1 = bl.x, y1 = bl.y, x2 = br.x, y2 = br.y;
+        const x3 = prev[3].x, y3 = prev[3].y, x4 = prev[2].x, y4 = prev[2].y;
+        const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+        if (Math.abs(denom) < 1e-6) continue;
+        const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
+        const ix = x1 + t * (x2 - x1);
+        const iy = y1 + t * (y2 - y1);
+        if (t < 0 || t > 1) continue;
+        const bridge = document.createElementNS(ns, 'polygon');
+        bridge.setAttribute('points', `${prevInner.x.toFixed(1)},${prevInner.y.toFixed(1)} ${prevInner.x.toFixed(1)},${(yNext - 1.5).toFixed(1)} ${ix.toFixed(1)},${(iy - 1.5).toFixed(1)} ${ix.toFixed(1)},${iy.toFixed(1)}`);
+        shapes.push(bridge);
+      }
+    }
+
+    const colXs = [...new Set(mainRects.map((r) => Math.round(r.x * 10) / 10))].sort((a, b) => a - b);
+    const outerX = isRight ? keysEnd + 8 : keysStart - 8;
+    const maxBottom = mainBottom + 8;
+    const yUp = mainBottom - 10;
+    const orderedThumbPolygons = isRight ? [...thumbPolygons].reverse() : thumbPolygons;
+    if (thumbPolygons.length && colXs.length >= 4) {
+      // Straight bottom on the outer columns, then a diagonal up to the outer thumb corner.
+      const outerThumb = isRight ? thumbKeys[thumbKeys.length - 1] : thumbKeys[0];
+      const tCorners = rotatedCorners(keyGeometry(outerThumb, hr), 8);
+      const thumbCornerX = isRight
+        ? Math.max(...tCorners.map((p) => p.x))
+        : Math.min(...tCorners.map((p) => p.x));
+      const thumbCornerY = Math.max(...tCorners.map((p) => p.y));
+      const edgeStep = keySize * 0.1;
+      const edgeX = isRight ? colXs[2] + keySize - edgeStep : colXs[3] + edgeStep;
+      const fill = document.createElementNS(ns, 'path');
+      fill.setAttribute('d', `M${outerX.toFixed(1)} ${yUp.toFixed(1)}L${thumbCornerX.toFixed(1)} ${yUp.toFixed(1)}L${thumbCornerX.toFixed(1)} ${thumbCornerY.toFixed(1)}L${edgeX.toFixed(1)} ${maxBottom.toFixed(1)}L${outerX.toFixed(1)} ${maxBottom.toFixed(1)}Z`);
+      shapes.push(fill);
+
+      // Overlap the seam between the fill polygon and the outer thumb key outline.
+      const overlap = 1.5;
+      const taper = (thumbCornerY - maxBottom) * overlap / Math.max(1, Math.abs(edgeX - thumbCornerX));
+      const seamPts = isRight
+        ? [
+            [thumbCornerX - overlap, yUp],
+            [thumbCornerX + overlap, yUp],
+            [thumbCornerX + overlap, thumbCornerY - taper],
+            [thumbCornerX, thumbCornerY],
+            [thumbCornerX - overlap, thumbCornerY],
+          ]
+        : [
+            [thumbCornerX - overlap, yUp],
+            [thumbCornerX + overlap, yUp],
+            [thumbCornerX + overlap, thumbCornerY],
+            [thumbCornerX, thumbCornerY],
+            [thumbCornerX - overlap, thumbCornerY - taper],
+          ];
+      const seam = document.createElementNS(ns, 'polygon');
+      seam.setAttribute('points', seamPts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '));
+      shapes.push(seam);
+
+      // Straight two-segment outer bottom: GUI -> end of Lower -> end of Space.
+      if (orderedThumbPolygons.length >= 3) {
+        const outerPoly = orderedThumbPolygons[0];
+        const midPoly = orderedThumbPolygons[1];
+        const innerPoly = orderedThumbPolygons[2];
+        const p0 = isRight ? outerPoly[2] : outerPoly[3];
+        const p1 = isRight ? midPoly[3] : midPoly[2];
+        const p2 = isRight ? innerPoly[3] : innerPoly[2];
+        const bottom = document.createElementNS(ns, 'polygon');
+        bottom.setAttribute('points', [
+          [p0.x, p0.y],
+          [p1.x, p1.y],
+          [p2.x, p2.y],
+          [p2.x, yUp],
+          [p0.x, yUp],
+        ].map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' '));
+        shapes.push(bottom);
+      }
+
+      // Solid bridge between the main body and the thumb cluster / module column.
+      // Overlap adjacent shapes slightly to avoid anti-aliased seam lines.
+      const innerStripEdge = isRight ? stripRight : stripLeft;
+      const midLeft = Math.min(thumbCornerX, innerStripEdge) - 2;
+      const midRight = Math.max(thumbCornerX, innerStripEdge) + 2;
+      const midFill = document.createElementNS(ns, 'rect');
+      midFill.setAttribute('x', midLeft.toFixed(1));
+      midFill.setAttribute('y', yUp.toFixed(1));
+      midFill.setAttribute('width', (midRight - midLeft).toFixed(1));
+      midFill.setAttribute('height', (stripBottom - yUp).toFixed(1));
+      shapes.push(midFill);
+    }
+
+    const strip = document.createElementNS(ns, 'rect');
+    strip.setAttribute('x', stripLeft.toFixed(1));
+    strip.setAttribute('y', stripTop.toFixed(1));
+    strip.setAttribute('width', (stripRight - stripLeft).toFixed(1));
+    strip.setAttribute('height', (stripBottom - stripTop).toFixed(1));
+    shapes.push(strip);
+
+    group.replaceChildren(...shapes);
+    svg.setAttribute('viewBox', `0 0 ${hr.width.toFixed(2)} ${hr.height.toFixed(2)}`);
+
+    const oldDeco = svg.querySelector('.kb-deco');
+    if (oldDeco) oldDeco.remove();
+    const deco = document.createElementNS(ns, 'g');
+    deco.setAttribute('class', 'kb-deco');
+
+    const screenW = keySize * 0.82;
+    const screenH = keySize * 3.0;
+    const screenX = moduleX + (keySize - screenW) / 2;
+    const screenY = moduleY;
+    const oled = document.createElementNS(ns, 'rect');
+    oled.setAttribute('class', 'kb-oled');
+    oled.setAttribute('x', screenX.toFixed(1));
+    oled.setAttribute('y', screenY.toFixed(1));
+    oled.setAttribute('width', screenW.toFixed(1));
+    oled.setAttribute('height', screenH.toFixed(1));
+    oled.setAttribute('rx', '3');
+    deco.append(oled);
+    for (let i = 0; i < 3; i++) {
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('class', 'kb-oled-line');
+      line.setAttribute('x1', (screenX + screenW * 0.22).toFixed(1));
+      line.setAttribute('x2', (screenX + screenW * (i === 0 ? 0.78 : 0.66)).toFixed(1));
+      line.setAttribute('y1', (screenY + screenH * (0.22 + i * 0.11)).toFixed(1));
+      line.setAttribute('y2', (screenY + screenH * (0.22 + i * 0.11)).toFixed(1));
+      deco.append(line);
+    }
+    const jack = document.createElementNS(ns, 'circle');
+    jack.setAttribute('class', 'kb-jack');
+    jack.setAttribute('cx', (moduleX + keySize / 2).toFixed(1));
+    jack.setAttribute('cy', (mainBottom + 20).toFixed(1));
+    jack.setAttribute('r', '4.5');
+    deco.append(jack);
+    svg.append(deco);
+  }
+}
+
 function keycapEl(code) {
   const node = document.createElement('div');
   node.className = `mkey ${keyClass(code)}`.trim();
@@ -994,10 +1338,11 @@ function renderKeymap() {
       for (let i = 0; i < 3; i++) {
         thumbs.append(keycapEl(layer[3][side * 3 + i]));
       }
-      half.append(grid, thumbs);
+      half.append(crkbdCaseSvg(), grid, thumbs);
       kbd.append(half);
     }
     view.append(kbd);
+    updateCrkbdCases(view);
   } else {
     const kbd = el('div', { class: 'kbd kbd-bm40' });
     const grid = el('div', { class: 'kb-grid-12' });
@@ -1171,10 +1516,11 @@ function renderTester() {
         const idx = side * 3 + i;
         thumbs.append(testerKeyEl(layer[3][idx], base[3][idx], `crkbd:${side ? 'R' : 'L'}:t${i}`));
       }
-      half.append(grid, thumbs);
+      half.append(crkbdCaseSvg(), grid, thumbs);
       kbd.append(half);
     }
     view.append(kbd);
+    updateCrkbdCases(view);
   } else {
     const kbd = el('div', { class: 'kbd kbd-bm40' });
     const grid = el('div', { class: 'kb-grid-12' });
@@ -1380,6 +1726,7 @@ function init() {
   });
 
   $('testerClear').addEventListener('click', clearTester);
+  window.addEventListener('resize', () => updateCrkbdCases($('keymapView')));
   window.addEventListener('keydown', handleTesterKeyDown);
   window.addEventListener('keyup', handleTesterKeyUp);
   window.addEventListener('blur', () => {

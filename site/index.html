@@ -5,11 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Firmware — CRKBD / BM40</title>
   <meta name="description" content="Descarga o flashea desde el navegador el firmware de tu Corne / CRKBD o BM40 HS RGB.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="theme-color" content="#171917">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-board="crkbd">
   <header class="topbar">
-    <a class="brand" href="./">jarierca<span>/custom_keyboards</span></a>
+    <a class="brand" href="./"><img class="brand-mark" src="icon.svg" alt="" width="18" height="18">jarierca<span>/custom_keyboards</span></a>
     <div class="topbar-right">
       <nav>
         <a href="https://github.com/jarierca/custom_keyboards/actions" rel="noopener">Actions ↗</a>
@@ -44,8 +48,8 @@
       </div>
       <figure class="board-art" aria-hidden="true">
         <svg class="art art-crkbd" viewBox="0 0 640 224" role="img">
-          <path class="board-shape" d="M40 24H280Q292 24 292 36V138Q292 150 280 154V186Q278 206 258 206H158Q146 204 138 190L118 160Q112 150 100 150H40Q28 150 28 138V36Q28 24 40 24Z"/>
-          <path class="board-shape" d="M40 24H280Q292 24 292 36V138Q292 150 280 154V186Q278 206 258 206H158Q146 204 138 190L118 160Q112 150 100 150H40Q28 150 28 138V36Q28 24 40 24Z" transform="translate(640 0) scale(-1 1)"/>
+          <path class="board-shape" stroke-linejoin="round" d="M35 34H107V29H143V25H183V29H219V34H293.4V166.52L277.14 203.06L246.4 193.05L175 182L151 146H35Z"/>
+          <path class="board-shape" stroke-linejoin="round" d="M35 34H107V29H143V25H183V29H219V34H293.4V166.52L277.14 203.06L246.4 193.05L175 182L151 146H35Z" transform="translate(640 0) scale(-1 1)"/>
           <rect class="key" x="40" y="39" width="30" height="30" rx="3"/>
           <text class="key-label" x="55.0" y="54.0" text-anchor="middle" dominant-baseline="central">Tab</text>
           <rect class="key" x="76" y="39" width="30" height="30" rx="3"/>
@@ -82,12 +86,16 @@
           <text class="key-label" x="199.0" y="121.0" text-anchor="middle" dominant-baseline="central">V</text>
           <rect class="key" x="220" y="111" width="30" height="30" rx="3"/>
           <text class="key-label" x="235.0" y="126.0" text-anchor="middle" dominant-baseline="central">B</text>
-          <rect class="key" x="166" y="147" width="30" height="30" rx="3"/>
-          <text class="key-label" x="181.0" y="162.0" text-anchor="middle" dominant-baseline="central">GUI</text>
-          <rect class="key" x="202" y="156" width="30" height="30" rx="3"/>
-          <text class="key-label" x="217.0" y="171.0" text-anchor="middle" dominant-baseline="central">Low</text>
-          <rect class="key" x="238" y="165" width="30" height="30" rx="3"/>
-          <text class="key-label" x="253.0" y="180.0" text-anchor="middle" dominant-baseline="central">Spc</text>
+          <rect class="key" x="180" y="147" width="30" height="30" rx="3"/>
+          <text class="key-label" x="195.0" y="162.0" text-anchor="middle" dominant-baseline="central">GUI</text>
+          <g transform="rotate(12 231 169.33)">
+            <rect class="key" x="216" y="154.33" width="30" height="30" rx="3"/>
+            <text class="key-label" x="231.0" y="169.33" text-anchor="middle" dominant-baseline="central">Low</text>
+          </g>
+          <g transform="rotate(24 267 176.66)">
+            <rect class="key" x="252" y="161.66" width="30" height="30" rx="3"/>
+            <text class="key-label" x="267.0" y="176.66" text-anchor="middle" dominant-baseline="central">Spc</text>
+          </g>
           <rect class="key" x="390" y="39" width="30" height="30" rx="3"/>
           <text class="key-label" x="405.0" y="54.0" text-anchor="middle" dominant-baseline="central">Y</text>
           <rect class="key" x="426" y="34" width="30" height="30" rx="3"/>
@@ -124,22 +132,26 @@
           <text class="key-label" x="549.0" y="126.0" text-anchor="middle" dominant-baseline="central">-</text>
           <rect class="key" x="570" y="111" width="30" height="30" rx="3"/>
           <text class="key-label" x="585.0" y="126.0" text-anchor="middle" dominant-baseline="central">Rsh</text>
-          <rect class="key" x="372" y="165" width="30" height="30" rx="3"/>
-          <text class="key-label" x="387.0" y="180.0" text-anchor="middle" dominant-baseline="central">Ent</text>
-          <rect class="key" x="408" y="156" width="30" height="30" rx="3"/>
-          <text class="key-label" x="423.0" y="171.0" text-anchor="middle" dominant-baseline="central">Rai</text>
-          <rect class="key" x="444" y="147" width="30" height="30" rx="3"/>
-          <text class="key-label" x="459.0" y="162.0" text-anchor="middle" dominant-baseline="central">Alt</text>
-          <rect class="oled" x="258" y="42" width="18" height="68" rx="3"/>
-          <line class="oled-line" x1="262" y1="52" x2="272" y2="52"/>
-          <line class="oled-line" x1="262" y1="59" x2="269" y2="59"/>
-          <rect class="oled" x="364" y="42" width="18" height="68" rx="3"/>
-          <line class="oled-line" x1="368" y1="52" x2="378" y2="52"/>
-          <line class="oled-line" x1="368" y1="59" x2="375" y2="59"/>
-          <rect class="port" x="264" y="17" width="12" height="8" rx="2"/>
-          <rect class="port" x="364" y="17" width="12" height="8" rx="2"/>
-          <circle class="jack" cx="270" cy="122" r="4"/>
-          <circle class="jack" cx="362" cy="122" r="4"/>
+          <g transform="rotate(-24 373 176.66)">
+            <rect class="key" x="358" y="161.66" width="30" height="30" rx="3"/>
+            <text class="key-label" x="373.0" y="176.66" text-anchor="middle" dominant-baseline="central">Ent</text>
+          </g>
+          <g transform="rotate(-12 409 169.33)">
+            <rect class="key" x="394" y="154.33" width="30" height="30" rx="3"/>
+            <text class="key-label" x="409.0" y="169.33" text-anchor="middle" dominant-baseline="central">Rai</text>
+          </g>
+          <rect class="key" x="430" y="147" width="30" height="30" rx="3"/>
+          <text class="key-label" x="445.0" y="162.0" text-anchor="middle" dominant-baseline="central">Alt</text>
+          <rect class="oled" x="257" y="39" width="26" height="90" rx="3"/>
+          <line class="oled-line" x1="263" y1="58" x2="278" y2="58"/>
+          <line class="oled-line" x1="263" y1="70" x2="274" y2="70"/>
+          <line class="oled-line" x1="263" y1="82" x2="274" y2="82"/>
+          <rect class="oled" x="357" y="39" width="26" height="90" rx="3"/>
+          <line class="oled-line" x1="363" y1="58" x2="378" y2="58"/>
+          <line class="oled-line" x1="363" y1="70" x2="374" y2="70"/>
+          <line class="oled-line" x1="363" y1="82" x2="374" y2="82"/>
+          <circle class="jack" cx="270" cy="150" r="4"/>
+          <circle class="jack" cx="370" cy="150" r="4"/>
           </svg>
         <svg class="art art-bm40" viewBox="0 0 520 178" role="img">
           <rect class="board-shape" x="62" y="16" width="396" height="148" rx="8"/>
@@ -227,12 +239,17 @@
               <dt data-i18n="summary.target">Objetivo QMK</dt>
               <dd><code id="targetName">—</code></dd>
             </div>
+            <div>
+              <dt data-i18n="summary.flash">Uso de flash</dt>
+              <dd><strong id="flashUsage">—</strong> <span id="flashPercent" class="flash-percent"></span></dd>
+            </div>
           </dl>
           <div class="actions">
             <button id="flashButton" class="btn btn-primary" type="button">Flashear desde el navegador</button>
             <a id="downloadLink" class="btn btn-secondary" download data-i18n="output.download">Descargar .hex</a>
             <a id="viaLink" class="btn btn-secondary" href="https://usevia.app/" target="_blank" rel="noopener" data-i18n="output.via">Abrir VIA ↗</a>
           </div>
+          <p class="via-note" data-i18n-html="via.disclaimer"><strong>Aviso sobre VIA:</strong> si usas la app VIA para modificar la configuración del teclado, VIA solo muestra los keycodes estándar de su definición; los keycodes propios del firmware (<code>LANG_TOGGLE</code>, <code>ANTIAFK_TOGGLE</code>) y otras opciones específicas del userspace no aparecen en su interfaz y no se pueden asignar desde VIA.</p>
           <p class="browser-note" data-i18n="output.browserNote">Flasheo web: requiere un navegador de escritorio basado en Chromium (Chrome, Edge, Brave, Opera, Vivaldi…).</p>
           <p class="release-status" id="releaseStatus">Consultando última release…</p>
 

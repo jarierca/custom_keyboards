@@ -91,7 +91,7 @@ Disponible solo en las variantes `*_antiafk`, apagado por defecto y activable en
 - `keymap_key_to_keycode` lee de `keycode_at_keymap_location()` cuando `DYNAMIC_KEYMAP_ENABLE` está activo, de modo que VIA puede reasignar teclas (y las variantes multilang siguen traduciendo al vuelo).
 - La variante más grande de CRKBD, `jarierca_multilang_mouse_antiafk_via`, ocupa **26 096 / 28 672 bytes** (91 %, 2 576 libres).
 - La variante más grande de BM40, `jarierca_multilang_mouse_antiafk_via`, ocupa **26 852 / 28 672 bytes** (93 %, 1 820 libres).
-- Los keycodes propios (`LANG_TOGGLE`, `ANTIAFK_TOGGLE`) no aparecen en la UI de VIA; se conservan en el keymap inicial, pero no se pueden asignar desde la app. El resto de teclas estándar sí.
+- **Aviso VIA**: la app VIA solo muestra los keycodes estándar de su definición; los keycodes propios del firmware (`LANG_TOGGLE`, `ANTIAFK_TOGGLE`) y otras opciones específicas del userspace **no aparecen en la UI de VIA** y no se pueden volver a asignar desde la app. Se conservan en el keymap inicial, pero si reasignas teclas desde VIA no verás todas las opciones disponibles en el firmware. El resto de teclas estándar sí se pueden reasignar.
 - VIA 3 incluye definición oficial de `crkbd`; si tu versión no reconoce `bm40hsrgb`/`kprepublic`, habría que cargar su definición JSON.
 
 En CRKBD el OLED muestra la capa activa y el estado de Bloq Mayús en la mitad maestra, y el logo de CRKBD en la esclava. Todo el código compartido (capas, OLED, layout español y addons) vive en [`users/jarierca/`](users/jarierca/); el BM40 reutiliza el mismo código con `#ifdef JARIERCA_BM40` / `KEYBOARD_kprepublic_bm40hsrgb_rev2` y no tiene OLED.
