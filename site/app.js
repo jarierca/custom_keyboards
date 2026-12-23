@@ -245,6 +245,11 @@ function directReleaseUrl(filename) {
   return `https://github.com/${REPO}/releases/download/latest/${filename}`;
 }
 
+function localFirmwareUrl(filename) {
+  const base = new URL('firmware/', document.baseURI);
+  return new URL(filename, base).href;
+}
+
 function assetFor(filename) {
   return state.release.assets.get(filename) || null;
 }
@@ -351,7 +356,7 @@ function updateBuildView() {
 
   const download = $('downloadLink');
   const asset = assetFor(filename);
-  download.href = asset ? asset.browser_download_url : directReleaseUrl(filename);
+  download.href = localFirmwareUrl(filename);
   download.setAttribute('download', filename);
   download.classList.remove('disabled');
 
@@ -501,14 +506,24 @@ async function loadHexPayload() {
     log(t('log.usingLocal', { name: state.localFileName }));
     return { text: state.localHexText, filename: state.localFileName };
   }
-  let url = assetFor(filename)?.browser_download_url || directReleaseUrl(filename);
+  const localUrl = localFirmwareUrl(filename);
+  const releaseUrl = assetFor(filename)?.browser_download_url || directReleaseUrl(filename);
   log(t('log.downloading', { filename }));
   setStatus(t('status.downloading'));
   let response;
   try {
-    response = await fetch(url, { redirect: 'follow' });
+    response = await fetch(localUrl, { redirect: 'follow' });
   } catch (error) {
     throw new Error(t('err.download', { filename, message: error.message }));
+  }
+  if (!response.ok) {
+    // Same-origin firmware is the normal path; fall back to the release asset if it is missing.
+    try {
+      const fallback = await fetch(releaseUrl, { redirect: 'follow' });
+      if (fallback.ok) response = fallback;
+    } catch (_) {
+      /* keep the local response status for the error message */
+    }
   }
   if (!response.ok) {
     throw new Error(t('err.downloadHttp', { filename, status: response.status }));

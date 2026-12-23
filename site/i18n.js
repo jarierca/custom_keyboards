@@ -91,7 +91,7 @@ window.I18N = {
     'release.ok': 'Release {tag} disponible{date}.',
     'release.okDate': ' ({date})',
     'release.missing': 'Release {tag} encontrada, pero aún no contiene {filename}. ¿Se está compilando en Actions?',
-    'release.error': 'No se pudo consultar la release ({error}). Se usará el enlace directo a la release latest; también puedes cargar un .hex local.',
+    'release.error': 'No se pudo consultar la release ({error}). Se usará la copia local del firmware; también puedes cargar un .hex local.',
 
     'map.showing': 'Mostrando la capa {layer} de {keymap}.',
     'map.mouseAvailable': 'La capa Mouse está disponible en las pestañas.',
@@ -244,7 +244,7 @@ window.I18N = {
     'release.ok': 'Release {tag} available{date}.',
     'release.okDate': ' ({date})',
     'release.missing': 'Release {tag} found, but it does not contain {filename} yet. Is it being built on Actions?',
-    'release.error': 'Could not query the release ({error}). The direct link to the latest release will be used; you can also load a local .hex.',
+    'release.error': 'Could not query the release ({error}). The local firmware copy will be used; you can also load a local .hex.',
 
     'map.showing': 'Showing the {layer} layer of {keymap}.',
     'map.mouseAvailable': 'The Mouse layer is available in the tabs.',

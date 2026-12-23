@@ -1,11 +1,10 @@
 name: Deploy web flasher
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Build QMK firmware"]
+    types: [completed]
     branches: [master]
-    paths:
-      - 'site/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -20,6 +19,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy GitHub Pages
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -27,6 +27,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Fetch latest firmware
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/firmware
+          gh release download latest --repo "$GITHUB_REPOSITORY" --pattern '*.hex' --dir site/firmware
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
