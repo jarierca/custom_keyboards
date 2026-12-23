@@ -25,7 +25,7 @@ Firmware y keymaps personales para mi **Corne / CRKBD v3** (Pro Micro, OLED, RGB
 | Teclado | Objetivo QMK | Bootloader | Notas |
 | ------- | ------------ | ---------- | ----- |
 | **Corne / CRKBD v3** | `crkbd/rev1` | Caterina (WebSerial / AVR109) | Split 3x6+3, OLED y RGB underglow. |
-| **BM40 HS RGB rev2** | `kprepublic/bm40hsrgb/rev2` | Atmel DFU (WebUSB) | Ortho 4x12 con barra espaciadora de 2u, RGB matrix por tecla + underglow, **sin OLED**. |
+| **BM40 HS RGB rev2** | `kprepublic/bm40hsrgb/rev2` | Atmel DFU (WebUSB) | Ortho 4x12 con tecla central de 2u, RGB matrix por tecla + underglow, **sin OLED**. |
 
 ## Keymaps
 
@@ -54,7 +54,7 @@ Las mismas 16 variantes existen también para **BM40 HS RGB rev2** (`kprepublic/
 - **Extend** (`TL_LOWR` + `TL_UPPR`): multimedia, iluminación RGB y `QK_BOOT` para entrar en el bootloader; según la variante, también `LANG_TOGGLE` y/o `ANTIAFK_TOGGLE`.
 - **Mouse** (solo variantes `*_mouse`): movimiento, rueda, botones y velocidades del ratón (`MOUSEKEY`).
 
-En el **BM40** la fila inferior es la de 11 teclas con espacio de 2u: `TL_LOWR` y `TL_UPPR` flanquean la barra espaciadora, y la tecla `MOUSE` (cuando está activa) se coloca en la fila inferior izquierda. La tecla `Menu` (`KC_APP`) está en Lower en la misma posición que en CRKBD y `Pause` se eliminó; en variantes con ratón, `Mouse` está en la capa Base y no se duplica en Lower.
+En el **BM40** la fila inferior es la de 11 teclas con la tecla `Space` de 1u y una tecla central de 2u para el modo RGB (`UG_NEXT`); `TL_LOWR` está a la izquierda y `TL_UPPR` a la derecha, y la tecla `MOUSE` (cuando está activa) se coloca en la fila inferior izquierda. La tecla `Menu` (`KC_APP`) está en Lower en la misma posición que en CRKBD y `Pause` se eliminó; en variantes con ratón, `Mouse` está en la capa Base y no se duplica en Lower.
 
 ### Addon de idioma ESP / ENG (variantes `*_multilang`)
 
@@ -77,7 +77,7 @@ Disponible solo en las variantes `*_antiafk`, apagado por defecto y activable en
 
 - La tecla `ANTIAFK_TOGGLE` está en la capa **Extend**, en la segunda tecla de la fila inferior del lado izquierdo (`KC_LCTL, ANTIAFK_TOGGLE, ES_NOT…`).
 - Mientras está activo, el OLED de la mitad maestra de CRKBD muestra `Anti-AFK: ON` de forma **permanente**; al desactivarlo desaparece.
-- En **BM40** no hay OLED: el modo Anti-AFK funciona igual (pulso de `KC_F13` cada **60 segundos** de inactividad), pero el estado activo se indica haciendo **parpadear en blanco la tecla más grande del teclado**, la barra espaciadora de 2u (LED 41 de la matriz RGB). Al desactivar el modo deja de parpadear; el temporizador y el toggle son los mismos (`ANTIAFK_TOGGLE`, `ANTIAFK_INTERVAL_MS`).
+- En **BM40** no hay OLED: el modo Anti-AFK funciona igual (pulso de `KC_F13` cada **60 segundos** de inactividad), pero el estado activo se indica haciendo **parpadear en blanco la tecla `Space`** (LED 40 de la matriz RGB). Al desactivar el modo deja de parpadear; el temporizador y el toggle son los mismos (`ANTIAFK_TOGGLE`, `ANTIAFK_INTERVAL_MS`).
 - Si pasan **60 segundos** sin actividad (configurable con `#define ANTIAFK_INTERVAL_MS` en el `config.h`), envía un tap de la tecla configurada (`KC_F13` por defecto) y reinicia el contador.
 - Cualquier pulsación real de tecla reinicia el contador de inactividad.
 - La tecla se puede cambiar con `#define ANTIAFK_PULSE_KEY ...`; hay un comentario con opciones y avisos en [`users/jarierca/config.h`](users/jarierca/config.h). Alternativa: `KC_NUM_LOCK` (Bloq Num), universal, pero cada tap alterna su estado/LED; para evitarlo se puede definir también `ANTIAFK_PULSE_DOUBLE_TAP` y mandar dos taps separados ~50 ms (el LED/indicador puede parpadear brevemente).
@@ -167,7 +167,7 @@ Cada push a `master` ejecuta [`build_binaries.yaml`](.github/workflows/build_bin
 - Ajustes comunes de compilación centralizados en [`users/jarierca/rules.mk`](users/jarierca/rules.mk) y ajustes comunes (incluido `MOUSEKEY_DELAY`) en [`users/jarierca/config.h`](users/jarierca/config.h). Los `rules.mk` de cada variante solo indican `USER_NAME` y, si toca, `MOUSEKEY_ENABLE`. En CRKBD se usa `OLED_ENABLE = yes` + `RGBLIGHT_ENABLE = yes`; en BM40 `OLED_ENABLE = no` + `RGB_MATRIX_ENABLE = yes` + `RGBLIGHT_ENABLE = yes`.
 - Desactivadas funciones de QMK que no usa el keymap para reducir flash y ramas en el procesado de teclas: `GRAVE_ESC_ENABLE`, `MAGIC_ENABLE`, `NKRO_ENABLE`, `SEND_STRING_ENABLE`, `SPACE_CADET_ENABLE` y `NO_ACTION_ONESHOT`. `BOOTMAGIC_ENABLE` se mantiene activo. Si necesitas NKRO (6KRO por defecto), pon `NKRO_ENABLE = yes` en `users/jarierca/rules.mk`.
 - La traducción ESP→US de las variantes multilang usa una tabla `PROGMEM` ordenada con corte temprano en vez de un `switch` grande: menos código y búsqueda rápida para las teclas de letras/dígitos no traducidas.
-- El indicador de Anti-AFK del BM40 usa `rgb_matrix_indicators_advanced_user()` para hacer parpadear el LED 41 (espacio 2u) en blanco mientras el modo está activo, en lugar de un OLED.
+- El indicador de Anti-AFK del BM40 usa `rgb_matrix_indicators_advanced_user()` para hacer parpadear el LED 40 (tecla `Space`) en blanco mientras el modo está activo, en lugar de un OLED.
 
 Resultado en `jarierca_multilang_mouse_antiafk` de CRKBD (la mayor sin VIA): de **25 790** a **23 260 bytes** (81 %, 5 412 libres). El resto de variantes bajan en proporción. En BM40 la mayor con VIA es **26 852 / 28 672 bytes** (93 %, 1 820 libres).
 
@@ -182,5 +182,5 @@ Resultado en `jarierca_multilang_mouse_antiafk` de CRKBD (la mayor sin VIA): de 
 - Eliminados los overrides que ya define el teclado (`OLED_FONT_H`) y el `DYNAMIC_KEYMAP_LAYER_COUNT` que solo aplica a VIA.
 - Código OLED, layout español y addons compartidos en `users/jarierca/`; el BM40 reutiliza el mismo código con `#ifdef JARIERCA_BM40` / `KEYBOARD_kprepublic_bm40hsrgb_rev2`.
 - Idioma ESP/ENG, ratón, Anti-AFK y VIA son features independientes y combinables: 16 keymaps por teclado, 32 builds en total (16 CRKBD + 16 BM40).
-- El BM40 no tiene OLED: su Anti-AFK mantiene el pulso `KC_F13` y muestra el modo activo con el parpadeo blanco de la barra espaciadora de 2u.
+- El BM40 no tiene OLED: su Anti-AFK mantiene el pulso `KC_F13` y muestra el modo activo con el parpadeo blanco de la tecla `Space`.
 - Errata `kemaps` → keymaps y firmware compilado fuera de git (via Releases).

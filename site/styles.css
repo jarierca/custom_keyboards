@@ -221,8 +221,8 @@ body[data-board="bm40"] .art-bm40 { display: block; }
 }
 
 .key.space {
-  fill: var(--pcb);
-  stroke: var(--pcb);
+  fill: var(--paper);
+  stroke: var(--ink-soft);
 }
 
 .oled {
@@ -240,11 +240,7 @@ body[data-board="bm40"] .art-bm40 { display: block; }
   fill: var(--ink);
 }
 
-.jack {
-  fill: var(--paper);
-  stroke: var(--line-strong);
-  stroke-width: 1.2;
-}
+
 
 .key-label {
   font-family: var(--mono);
@@ -252,6 +248,7 @@ body[data-board="bm40"] .art-bm40 { display: block; }
   fill: var(--ink-soft);
   pointer-events: none;
 }
+.art-bm40 .key-label { font-size: 7px; }
 
 .art-caption {
   margin-top: 8px;
@@ -754,11 +751,7 @@ body[data-board="bm40"].antiafk-on .art .key.space {
   stroke-width: 1.2;
   stroke-linecap: round;
 }
-.kb-jack {
-  fill: var(--paper);
-  stroke: var(--ink);
-  stroke-width: 1.1;
-}
+
 .kb-grid {
   position: relative;
   z-index: 1;

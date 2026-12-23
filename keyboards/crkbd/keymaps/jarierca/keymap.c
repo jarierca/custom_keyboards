@@ -37,7 +37,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
         KC_LSFT,    ES_A,    ES_S,    ES_D,    ES_F,    ES_G,                        ES_H,   ES_J,  ES_K,    ES_L,   ES_NTIL, ES_ACUT,
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        KC_LCTL,    ES_Z,    ES_X,    ES_C,    ES_V,    ES_B,                        ES_N,   ES_M,  ES_COMM, ES_DOT, ES_MINS, KC_RSFT,
+        KC_LCTL,    ES_Z,    ES_X,    ES_C,    ES_V,    ES_B,                        ES_N,   ES_M,  ES_COMM, ES_DOT, ES_MINS, KC_RCTL,
     //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                             KC_LGUI,   TL_LOWR,  KC_SPC,     KC_ENT,   TL_UPPR, KC_LALT
                                         //`--------------------------'  `--------------------------'
@@ -49,7 +49,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
         KC_LSFT, KC_F5,   KC_F6,   KC_F7,   KC_F8,  KC_PSCR,                       KC_DEL,  KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, ES_DIAE,
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        KC_LCTL, KC_F9,   KC_F10,  KC_F11,  KC_F12, KC_NO,                     LCTL(KC_C), LCTL(KC_V), ES_SCLN, ES_COLN, ES_UNDS, KC_RSFT,
+        KC_LCTL, KC_F9,   KC_F10,  KC_F11,  KC_F12, KC_NO,                     LCTL(KC_C), LCTL(KC_V), ES_SCLN, ES_COLN, ES_UNDS, KC_RCTL,
     //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                             KC_LGUI, _______,  KC_SPC,     KC_ENT, _______, KC_LALT
                                         //`--------------------------'  `--------------------------'
@@ -61,7 +61,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
         KC_LSFT, ES_LCBR, ES_RCBR, ES_LPRN, ES_RPRN, ES_QUES,                      ES_SLSH,  ES_4,    ES_5,    ES_6, ES_PLUS, ES_QUOT,
     //|--------+--------+--------+--------+--------+--------|                    |--------+--------+--------+--------+--------+--------|
-        KC_LCTL, ES_LBRC, ES_RBRC, ES_LABK, ES_RABK,  ES_EQL,                      ES_0,     ES_1,    ES_2,    ES_3,  ES_DOT, KC_RSFT,
+        KC_LCTL, ES_LBRC, ES_RBRC, ES_LABK, ES_RABK,  ES_EQL,                      ES_0,     ES_1,    ES_2,    ES_3,  ES_DOT, KC_RCTL,
     //|--------+--------+--------+--------+--------+--------+--------|  |--------+--------+--------+--------+--------+--------+--------|
                                             KC_LGUI, _______,  KC_SPC,     KC_ENT, _______, KC_LALT
                                         //`--------------------------'  `--------------------------'

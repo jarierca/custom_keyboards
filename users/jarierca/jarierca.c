@@ -214,7 +214,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     if (!antiafk_enabled) {
         return false;
     }
-    // No OLED on BM40: blink the 2u spacebar white while Anti-AFK is active.
+    // No OLED on BM40: blink the Space key white while Anti-AFK is active.
     const bool blink_on = ((timer_read32() / JARIERCA_ANTIAFK_BLINK_MS) & 1) == 0;
     if (blink_on && JARIERCA_ANTIAFK_LED_INDEX >= led_min && JARIERCA_ANTIAFK_LED_INDEX < led_max) {
         rgb_matrix_set_color(JARIERCA_ANTIAFK_LED_INDEX, 255, 255, 255);
