@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#171917"/>
-  <g fill="#f2f0e9">
-    <rect x="11" y="11" width="10" height="10" rx="2"/>
-    <rect x="27" y="11" width="10" height="10" rx="2"/>
-    <rect x="43" y="11" width="10" height="10" rx="2"/>
-    <rect x="11" y="25" width="10" height="10" rx="2"/>
-    <rect x="27" y="25" width="10" height="10" rx="2"/>
-    <rect x="43" y="25" width="10" height="10" rx="2"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#ffffff" stroke="#171917" stroke-width="2.6"/>
+  <g fill="#171917">
+    <rect x="13.60" y="15.10" width="10.80" height="10.80" rx="2.16"/>
+    <rect x="26.60" y="15.10" width="10.80" height="10.80" rx="2.16"/>
+    <rect x="39.60" y="15.10" width="10.80" height="10.80" rx="2.16"/>
+    <rect x="13.60" y="28.10" width="10.80" height="10.80" rx="2.16"/>
+    <rect x="26.60" y="28.10" width="10.80" height="10.80" rx="2.16"/>
+    <rect x="39.60" y="28.10" width="10.80" height="10.80" rx="2.16"/>
+    <rect x="13.60" y="41.30" width="36.80" height="7.60" rx="2.66"/>
   </g>
-  <rect x="11" y="39" width="26" height="13" rx="2" fill="#74c69d"/>
-  <rect x="43" y="39" width="10" height="13" rx="2" fill="#f2f0e9"/>
 </svg>

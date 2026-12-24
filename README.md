@@ -155,7 +155,7 @@ qmk flash -kb kprepublic/bm40hsrgb/rev2 -km jarierca
 ```
 
 Para entrar en el bootloader:
-- **CRKBD**: pulsa `QK_BOOT` (capa `EXTEND`) o mantén pulsada la tecla `Q` de la mitad izquierda / `P` de la derecha mientras conectas el USB. Flashea cada mitad por separado. Si tu placa es una revisión 4 en lugar de v1–v3, cambia el objetivo a `crkbd/rev4_0` / `crkbd/rev4_1` (también en `qmk.json`).
+- **CRKBD**: pulsa `QK_BOOT` (capa `EXTEND`) o mantén pulsada la tecla `Q` de la mitad izquierda / `P` de la derecha desde antes de conectar el USB hasta que el ordenador detecte el puerto Pro Micro (normalmente 1–2 s); después suéltala. El bootloader Caterina espera unos segundos (≈8 s) a que empiece el flasheo; si se agota, vuelve a entrar. Flashea cada mitad por separado. Si tu placa es una revisión 4 en lugar de v1–v3, cambia el objetivo a `crkbd/rev4_0` / `crkbd/rev4_1` (también en `qmk.json`).
 - **BM40**: pulsa `QK_BOOT` (capa `EXTEND`) o el botón BOOT de la placa; aparecerá como DFU de Atmel (`03eb:2ff4`).
 
 ### Compilación automática

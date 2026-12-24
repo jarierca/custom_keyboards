@@ -13,7 +13,7 @@
 </head>
 <body data-board="crkbd">
   <header class="topbar">
-    <a class="brand" href="./"><img class="brand-mark" src="icon.svg" alt="" width="18" height="18">jarierca<span>/custom_keyboards</span></a>
+    <a class="brand" href="./"><img class="brand-mark" src="icon.svg" alt="" width="22" height="22">jarierca<span>/custom_keyboards</span></a>
     <div class="topbar-right">
       <nav>
         <a href="https://github.com/jarierca/custom_keyboards/actions" rel="noopener">Actions ↗</a>
@@ -268,9 +268,33 @@
         </div>
       </div>
 
+      <div class="sheet-row output-row manual-row">
+        <div class="sheet-section">
+          <h2><span class="step-num">03</span> <span class="step-text" data-i18n="manual.title">Antes de flashear</span></h2>
+<div class="manual-grid">
+        <div class="manual-item">
+          <span class="manual-num">A</span>
+          <p data-i18n-html="manual.a"><strong>Navegador.</strong> Hace falta un navegador de escritorio basado en <strong>Chromium</strong> (Chrome, Edge, Brave, Opera, Vivaldi…); Firefox y Safari no soportan WebUSB/WebSerial. El flasheo usa WebUSB (BM40) o WebSerial (CRKBD) y necesita HTTPS; GitHub Pages lo cumple. En móvil no funciona.</p>
+        </div>
+        <div class="manual-item">
+          <span class="manual-num">B</span>
+          <p data-i18n-html="manual.b"><strong>CRKBD.</strong> Conecta una sola mitad. Entra en el bootloader con <code>QK_BOOT</code> (capa Extend) o manteniendo pulsada <code>Q</code> (mitad izquierda) / <code>P</code> (mitad derecha) desde antes de enchufar el USB hasta que el ordenador detecte el puerto Pro Micro (normalmente 1–2 s); después suéltala. El bootloader de Caterina espera unos segundos (≈8 s) a que empiece el flasheo: si se agota, vuelve a entrar. Elige el puerto y repite con la otra mitad.</p>
+        </div>
+        <div class="manual-item">
+          <span class="manual-num">C</span>
+          <p data-i18n-html="manual.c"><strong>BM40.</strong> Entra en el bootloader DFU con <code>QK_BOOT</code> o el botón BOOT. Al pulsar Flashear aparecerá el dispositivo Atmel <code>03eb:2ff4</code>. En Linux puede hacer falta una regla udev.</p>
+        </div>
+        <div class="manual-item">
+          <span class="manual-num">D</span>
+          <p data-i18n-html="manual.d"><strong>Anti-AFK.</strong> Envía <code>KC_F13</code> cada 60 s sin actividad. En CRKBD el modo activo se indica con texto en el OLED; en BM40, al no tener pantalla, se indica con el parpadeo blanco de la tecla Space. Si el flasheo web falla, usa el <code>.hex</code> con <code>qmk flash</code>, QMK Toolbox, <code>dfu-programmer</code> o <code>avrdude</code>.</p>
+        </div>
+      </div>
+        </div>
+      </div>
+
       <div class="sheet-row output-row">
         <div class="sheet-section">
-          <h2><span class="step-num">03</span> <span class="step-text" data-i18n="sec.output">Salida</span></h2>
+          <h2><span class="step-num">04</span> <span class="step-text" data-i18n="sec.output">Salida</span></h2>
           <dl class="build-summary">
             <div>
               <dt>Keymap</dt>
@@ -319,7 +343,7 @@
       <div class="sheet-row output-row">
         <div class="sheet-section map-section">
           <div class="map-head">
-            <h2><span class="step-num">04</span> <span class="step-text" data-i18n="sec.map">Mapeo y probador</span></h2>
+            <h2><span class="step-num">05</span> <span class="step-text" data-i18n="sec.map">Mapeo y probador</span></h2>
             <div class="map-controls">
               <div id="viewTabs" class="layer-tabs view-tabs" role="tablist" aria-label="Vista" data-i18n-aria-label="aria.view"></div>
               <div id="layerTabs" class="layer-tabs" role="tablist" aria-label="Capa" data-i18n-aria-label="aria.layer"></div>
@@ -344,27 +368,6 @@
       </div>
     </section>
 
-    <section class="manual">
-      <h2 class="manual-title" data-i18n="manual.title">Antes de flashear</h2>
-      <div class="manual-grid">
-        <div class="manual-item">
-          <span class="manual-num">A</span>
-          <p data-i18n-html="manual.a"><strong>Navegador.</strong> Hace falta un navegador de escritorio basado en <strong>Chromium</strong> (Chrome, Edge, Brave, Opera, Vivaldi…); Firefox y Safari no soportan WebUSB/WebSerial. El flasheo usa WebUSB (BM40) o WebSerial (CRKBD) y necesita HTTPS; GitHub Pages lo cumple. En móvil no funciona.</p>
-        </div>
-        <div class="manual-item">
-          <span class="manual-num">B</span>
-          <p data-i18n-html="manual.b"><strong>CRKBD.</strong> Conecta una sola mitad. Entra en el bootloader con <code>QK_BOOT</code> (capa Extend) o manteniendo <code>Q</code>/<code>P</code> al conectar. Elige el puerto serie que aparezca y repite con la otra mitad.</p>
-        </div>
-        <div class="manual-item">
-          <span class="manual-num">C</span>
-          <p data-i18n-html="manual.c"><strong>BM40.</strong> Entra en el bootloader DFU con <code>QK_BOOT</code> o el botón BOOT. Al pulsar Flashear aparecerá el dispositivo Atmel <code>03eb:2ff4</code>. En Linux puede hacer falta una regla udev.</p>
-        </div>
-        <div class="manual-item">
-          <span class="manual-num">D</span>
-          <p data-i18n-html="manual.d"><strong>Anti-AFK.</strong> Envía <code>KC_F13</code> cada 60 s sin actividad. En CRKBD el modo activo se indica con texto en el OLED; en BM40, al no tener pantalla, se indica con el parpadeo blanco de la tecla Space. Si el flasheo web falla, usa el <code>.hex</code> con <code>qmk flash</code>, QMK Toolbox, <code>dfu-programmer</code> o <code>avrdude</code>.</p>
-        </div>
-      </div>
-    </section>
 
     <section class="gallery" aria-labelledby="gallery-title">
       <h2 class="manual-title" id="gallery-title" data-i18n="gallery.title">Fotos reales</h2>
